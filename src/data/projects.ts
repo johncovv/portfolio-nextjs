@@ -194,7 +194,7 @@ export const projects: Project[] = [
 		summary: 'Gestão de contratos da SMC',
 		tagline: 'Sistema de gestão de contratos da Secretaria Municipal de Cultura de São Paulo.',
 		category: 'pref',
-		status: 'dev',
+		status: 'prod',
 		logo: { src: logo('prefeitura-sp.png'), alt: 'Brasão da cidade de São Paulo' },
 		company: 'BNP Soluções',
 		stack: ['TypeScript', 'Next.js'],
