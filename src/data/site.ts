@@ -24,18 +24,18 @@ export const socialUrl = (name: string) => socials.find((s) => s.name === name)!
 export const timeline = [
 	{
 		when: '2024 — hoje',
-		title: 'Tech Lead · BNP Soluções',
+		title: 'Tech Lead · BNP Soluções em TI',
 		text: 'Liderança técnica do time: arquitetura, padrões de código, revisão e entregas — incluindo a adoção de desenvolvimento assistido por IA com guardrails.',
 	},
 	{
-		when: '[ANO] — 2024',
-		title: 'Desenvolvedor Sênior Full Stack · BNP Soluções',
-		text: 'Produtos para governo e cultura, como o Fase Pro, em TypeScript, Python e C#/.NET.',
+		when: '2021 — 2024',
+		title: 'Desenvolvedor Full Stack · BNP Soluções em TI',
+		text: 'Produtos para governo e cultura, como o Fase Pro, o Proac e as plataformas da Lei Paulo Gustavo, com React, Angular, Next.js e Node.js em TypeScript.',
 	},
 	{
-		when: '2018',
-		title: 'Início no desenvolvimento',
-		text: 'C# e PHP, depois o ecossistema JavaScript/TypeScript.',
+		when: '2018 — 2021',
+		title: 'Desenvolvedor Full Stack · Autônomo',
+		text: 'Projetos sob demanda para clientes, como a vitrine de veículos da Mp Auto e o teatro online ExReality.',
 	},
 ];
 
