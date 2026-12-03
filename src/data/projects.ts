@@ -1,4 +1,4 @@
-export type ProjectCategory = 'gov' | 'pref' | 'cli' | 'pes';
+export type ProjectCategory = 'gov' | 'pref' | 'cli';
 export type ProjectStatus = 'prod' | 'dev' | 'off';
 
 export interface Project {
@@ -32,7 +32,6 @@ export const categories: Array<{ key: ProjectCategory | 'all'; label: string }> 
 	{ key: 'gov', label: 'Governo de SP' },
 	{ key: 'pref', label: 'Prefeitura de SP' },
 	{ key: 'cli', label: 'Clientes' },
-	{ key: 'pes', label: 'Pessoais' },
 ];
 
 export const statusLabel: Record<ProjectStatus, string> = {
@@ -233,34 +232,6 @@ export const projects: Project[] = [
 			{ title: 'Painel principal', url: 'https://i.imgur.com/zG1nmGp.png' },
 			{ title: 'Painel principal', url: 'https://i.imgur.com/UVeMdlJ.png' },
 			{ title: 'Configurações do usuário', url: 'https://i.imgur.com/7YkA9fY.png' },
-		],
-	},
-	{
-		id: 'devian-bot',
-		name: 'Devian Bot',
-		summary: 'Bot de Discord com painel web',
-		tagline: 'Bot de Discord em Node.js com um painel web para configurar servidores.',
-		category: 'pes',
-		status: 'dev',
-		archived: true,
-		logo: { src: logo('devian.png'), alt: 'Logo Devian' },
-		url: 'https://devian.johncovv.com',
-		github: 'https://github.com/johncovv/devian/',
-		design: {
-			type: 'Figma',
-			url: 'https://www.figma.com/file/tOYHJHpGJ9s4vBL6sqbRnG/Devian-Frontend?node-id=1%3A21',
-		},
-		stack: ['React', 'Node.js', 'Styled Components'],
-		description: [
-			'Projeto pessoal, criado inicialmente para aprender a desenvolver um bot para Discord em Node.js.',
-			'Depois dos comandos básicos, ganhou um painel web em que os administradores de servidores configuram o bot com facilidade.',
-		],
-		images: [
-			{ title: 'Site com menus fechados', url: 'https://i.imgur.com/BBHW1TL.png' },
-			{ title: 'Site com menus abertos', url: 'https://i.imgur.com/otW2X59.png' },
-			{ title: 'Painel de convite', url: 'https://i.imgur.com/QzUrDFu.png' },
-			{ title: 'Menu de grupos de comandos', url: 'https://i.imgur.com/nTWj6uC.png' },
-			{ title: 'Saída no terminal', url: 'https://i.imgur.com/4Tvscnq.png' },
 		],
 	},
 	{
