@@ -1,0 +1,129 @@
+:root,
+[data-theme='dark'] {
+	color-scheme: dark;
+	--bg: #0a0a0a;
+	--surface: #111111;
+	--border: #1f1f1f;
+	--border-2: #2e2e2e;
+	--text: #ededed;
+	--body: #c7c7c7;
+	--muted: #a1a1a1;
+	--subtle: #8a8a8a;
+	--chip: #1c1c1c;
+	--btn: #ededed;
+	--btn-text: #0a0a0a;
+	--tile: #161616;
+	--tile-dark: #161616;
+	--ok: #22c55e;
+	--warn: #f59e0b;
+	--off: #737373;
+}
+
+[data-theme='light'] {
+	color-scheme: light;
+	--bg: #fafafa;
+	--surface: #ffffff;
+	--border: #e5e5e5;
+	--border-2: #d4d4d4;
+	--text: #171717;
+	--body: #404040;
+	--muted: #525252;
+	--subtle: #6b6b6b;
+	--chip: #f0f0f0;
+	--btn: #171717;
+	--btn-text: #ffffff;
+	--tile: #ffffff;
+	--tile-dark: #171717;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 88px;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font-sans), system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+:focus-visible {
+	outline: 2px solid var(--text);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.container {
+	max-width: 960px;
+	margin: 0 auto;
+	padding-left: 24px;
+	padding-right: 24px;
+}
+
+.mono {
+	font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+@media (max-width: 640px) {
+	html {
+		scroll-padding-top: 16px;
+	}
+
+	body {
+		padding-bottom: calc(64px + env(safe-area-inset-bottom));
+	}
+
+	.container {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}

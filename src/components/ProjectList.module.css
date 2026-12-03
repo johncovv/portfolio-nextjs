@@ -1,0 +1,159 @@
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 12px;
+}
+
+.title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--muted);
+}
+
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.filter {
+	padding: 8px 12px;
+	border-radius: 999px;
+	font-size: 13px;
+	border: 1px solid var(--border-2);
+	background: transparent;
+	color: var(--muted);
+}
+
+.filter:hover {
+	color: var(--text);
+}
+
+.filter[aria-pressed='true'] {
+	border-color: var(--btn);
+	background: var(--btn);
+	color: var(--btn-text);
+}
+
+.list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	padding: 18px 0;
+	border-bottom: 1px solid var(--border);
+}
+
+.row:hover {
+	text-decoration: none;
+}
+
+.row:hover .name {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.main {
+	flex: 1 1 220px;
+	min-width: 0;
+}
+
+.name {
+	display: block;
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.summary {
+	display: block;
+	margin-top: 2px;
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.stack {
+	flex: 0 1 220px;
+	font-size: 12px;
+	color: var(--subtle);
+}
+
+.status {
+	width: 150px;
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--off);
+}
+
+.dot[data-status='prod'] {
+	background: var(--ok);
+}
+
+.dot[data-status='dev'] {
+	background: var(--warn);
+}
+
+.empty {
+	padding: 18px 0;
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.archive {
+	margin-top: 16px;
+	padding: 10px 0;
+	border: 0;
+	background: transparent;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.archive:hover {
+	color: var(--text);
+}
+
+@media (max-width: 640px) {
+	.filters {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		width: calc(100% + 32px);
+		margin: 0 -16px;
+		padding: 0 16px 4px;
+		scrollbar-width: none;
+	}
+
+	.filter {
+		flex-shrink: 0;
+		height: 36px;
+		padding: 0 14px;
+	}
+
+	.row {
+		flex-wrap: nowrap;
+		gap: 14px;
+		padding: 14px 0;
+	}
+
+	.stack,
+	.status {
+		display: none;
+	}
+}

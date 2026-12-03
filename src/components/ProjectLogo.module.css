@@ -1,0 +1,17 @@
+.tile {
+	flex-shrink: 0;
+	border-radius: 8px;
+	background: var(--tile);
+	border: 1px solid var(--border);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.dark {
+	background: var(--tile-dark);
+}
+
+.img {
+	object-fit: contain;
+}

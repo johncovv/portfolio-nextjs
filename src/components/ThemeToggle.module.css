@@ -1,0 +1,23 @@
+.button {
+	width: 44px;
+	height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: transparent;
+	color: var(--text);
+}
+
+.moon {
+	display: none;
+}
+
+:global([data-theme='light']) .sun {
+	display: none;
+}
+
+:global([data-theme='light']) .moon {
+	display: block;
+}
