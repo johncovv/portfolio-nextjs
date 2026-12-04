@@ -69,6 +69,7 @@
 }
 
 .cover {
+	cursor: zoom-in;
 	margin-top: 48px;
 	display: block;
 	overflow: hidden;
@@ -164,6 +165,7 @@
 }
 
 .figure a {
+	cursor: zoom-in;
 	display: block;
 	overflow: hidden;
 	border-radius: 12px;

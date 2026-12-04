@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { Lightbox } from '@/components/Lightbox';
 import { ProjectLogo } from '@/components/ProjectLogo';
 import { getProject, nextProject, projectIds } from '@/data/projects';
 import { site } from '@/data/site';
@@ -122,7 +123,7 @@ export default async function ProjectPage({ params }: Props) {
 			</div>
 
 			{cover && (
-				<a href={cover.src.src} target="_blank" rel="noopener" className={styles.cover}>
+				<a href={cover.src.src} data-gallery-index={0} className={styles.cover}>
 					<Image
 						src={cover.src}
 						alt={`${project.name}: ${cover.title}`}
@@ -189,9 +190,9 @@ export default async function ProjectPage({ params }: Props) {
 				<section className={styles.section}>
 					<h2 className={styles.label}>{t.screens}</h2>
 					<div className={styles.gallery}>
-						{shots.map((g) => (
+						{shots.map((g, i) => (
 							<figure key={g.src.src} className={styles.figure}>
-								<a href={g.src.src} target="_blank" rel="noopener">
+								<a href={g.src.src} data-gallery-index={i + 1}>
 									<Image
 										src={g.src}
 										alt={`${project.name}: ${g.title}`}
@@ -204,6 +205,14 @@ export default async function ProjectPage({ params }: Props) {
 						))}
 					</div>
 				</section>
+			)}
+
+			{project.images && (
+				<Lightbox
+					images={project.images}
+					name={project.name}
+					labels={{ close: t.close, previous: t.previous, next: t.nextImage }}
+				/>
 			)}
 
 			{project.stack && (

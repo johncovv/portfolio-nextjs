@@ -129,3 +129,7 @@ img {
 		scroll-behavior: auto;
 	}
 }
+
+html:has(dialog[open]) {
+	overflow: hidden;
+}

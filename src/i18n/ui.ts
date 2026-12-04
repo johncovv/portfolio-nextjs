@@ -38,6 +38,9 @@ const pt = {
 		partners: 'Parceiros',
 		next: 'Próximo projeto',
 		og: 'Projeto',
+		close: 'Fechar',
+		previous: 'Anterior',
+		nextImage: 'Próxima',
 	},
 	notFound: {
 		title: 'Página não encontrada',
@@ -90,6 +93,9 @@ const en: Dictionary = {
 		partners: 'Partners',
 		next: 'Next project',
 		og: 'Project',
+		close: 'Close',
+		previous: 'Previous',
+		nextImage: 'Next',
 	},
 	notFound: {
 		title: 'Page not found',

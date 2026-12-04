@@ -80,3 +80,15 @@ export const GlobeIcon = (p: P) => (
 		<path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
 	</Icon>
 );
+
+export const ArrowLeftIcon = (p: P) => (
+	<Icon {...p}>
+		<path d="M19 12H5M12 19l-7-7 7-7" />
+	</Icon>
+);
+
+export const ArrowRightIcon = (p: P) => (
+	<Icon {...p}>
+		<path d="M5 12h14M12 5l7 7-7 7" />
+	</Icon>
+);
