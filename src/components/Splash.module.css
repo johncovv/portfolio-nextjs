@@ -9,12 +9,6 @@
 	pointer-events: none;
 }
 
-.stage {
-	position: relative;
-	display: grid;
-	place-items: center;
-}
-
 .logo {
 	width: min(64vw, 300px);
 	height: auto;
@@ -29,17 +23,15 @@
 	fill: var(--logo-accent);
 }
 
-/* Option B: strokes rise into place, then a curtain lift. */
-
-.b {
+.splash {
 	animation: lift 0.7s cubic-bezier(0.7, 0, 0.2, 1) 1.55s forwards;
 }
 
-.b .logo {
+.splash .logo {
 	animation: away 0.5s ease-in 1.5s forwards;
 }
 
-.b .logo path {
+.splash .logo path {
 	opacity: 0;
 	transform-box: fill-box;
 	transform-origin: center bottom;
@@ -69,78 +61,6 @@
 @keyframes lift {
 	to {
 		transform: translateY(-100%);
-		visibility: hidden;
-	}
-}
-
-/* Option D: soft left-to-right reveal, then the logo flies to the header. The
-   end state matches the header wordmark: 22px tall (about 120px wide), at the
-   container's left padding, vertically centred in the 72px header. */
-
-.d {
-	background: transparent;
-}
-
-.d::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	background: var(--bg);
-	animation: fade-out 0.5s ease-in 1.25s forwards;
-}
-
-.d .logo {
-	position: fixed;
-	top: 50%;
-	left: 50%;
-	width: min(64vw, 300px);
-	transform: translate(-50%, -50%);
-	mask-image: linear-gradient(to right, #000 40%, transparent 60%);
-	mask-size: 250% 100%;
-	mask-position: 100% 0;
-	animation:
-		reveal 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards,
-		to-header 0.65s cubic-bezier(0.65, 0, 0.35, 1) 1.15s forwards;
-}
-
-@keyframes reveal {
-	to {
-		mask-position: 0 0;
-	}
-}
-
-@keyframes to-header {
-	to {
-		top: 25px;
-		left: max(24px, calc((100vw - 960px) / 2 + 24px));
-		width: 120px;
-		transform: translate(0, 0);
-		mask-position: 0 0;
-	}
-}
-
-.d {
-	animation: gone 0s linear 1.85s forwards;
-}
-
-@keyframes gone {
-	to {
-		visibility: hidden;
-	}
-}
-
-@media (max-width: 640px) {
-	/* No top header on mobile: the logo just fades with the backdrop. */
-	.d .logo {
-		animation:
-			reveal 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards,
-			fade-out 0.45s ease-in 1.25s forwards;
-	}
-}
-
-@keyframes fade-out {
-	to {
-		opacity: 0;
 		visibility: hidden;
 	}
 }
