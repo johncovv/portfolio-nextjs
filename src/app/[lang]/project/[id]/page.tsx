@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import Image, { type StaticImageData } from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -41,6 +41,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		twitter: { card: 'summary_large_image', title, description: project.tagline },
 	};
 }
+
+/** Taller than the frame's ratio, so the bottom is cropped and faded. */
+const isTall = (img: StaticImageData, ratio: number) => img.height / img.width > 1 / ratio + 0.01;
 
 const hostOf = (url: string) => new URL(url).host.replace(/^www\./, '');
 
@@ -123,10 +126,16 @@ export default async function ProjectPage({ params }: Props) {
 			</div>
 
 			{cover && (
-				<a href={cover.src.src} data-gallery-index={0} className={styles.cover}>
+				<a
+					href={cover.src.src}
+					data-gallery-index={0}
+					data-tall={isTall(cover.src, 16 / 9) || undefined}
+					className={styles.cover}
+				>
 					<Image
 						src={cover.src}
 						alt={`${project.name}: ${cover.title}`}
+						fill
 						sizes="(max-width: 960px) 100vw, 912px"
 						placeholder="blur"
 						preload
@@ -192,10 +201,11 @@ export default async function ProjectPage({ params }: Props) {
 					<div className={styles.gallery}>
 						{shots.map((g, i) => (
 							<figure key={g.src.src} className={styles.figure}>
-								<a href={g.src.src} data-gallery-index={i + 1}>
+								<a href={g.src.src} data-gallery-index={i + 1} data-tall={isTall(g.src, 16 / 10) || undefined}>
 									<Image
 										src={g.src}
 										alt={`${project.name}: ${g.title}`}
+										fill
 										sizes="(max-width: 640px) 100vw, 448px"
 										placeholder="blur"
 									/>
