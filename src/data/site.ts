@@ -59,13 +59,13 @@ export const aiPractices = {
 			text: 'Agentes e integrações em Python e C#/.NET que tiram trabalho manual de processos de negócio.',
 		},
 	],
-	tools: 'Claude Code, [OUTRAS FERRAMENTAS DE IA]',
+	tools: 'Claude Code',
 };
 
 export const stack = [
 	{ group: 'Linguagens', items: ['TypeScript', 'Python', 'C#', 'JavaScript'] },
 	{ group: 'Front-end', items: ['React', 'Next.js', 'Angular'] },
-	{ group: 'Back-end', items: ['Node.js', '.NET', '[BANCO DE DADOS]'] },
+	{ group: 'Back-end', items: ['Node.js', '.NET'] },
 	{ group: 'IA', items: ['Desenvolvimento assistido', 'Agentes e automações'] },
-	{ group: 'Ferramentas', items: ['Git · GitHub', '[INFRA]'] },
+	{ group: 'Ferramentas', items: ['Git · GitHub'] },
 ];
