@@ -29,8 +29,10 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
 							</Link>
 						))}
 					</nav>
-					<LanguageSwitch lang={lang} label={t.nav.language} />
-					<ThemeToggle label={t.theme.toggle} />
+					<div className={styles.toggles}>
+						<LanguageSwitch lang={lang} />
+						<ThemeToggle label={t.theme.toggle} />
+					</div>
 				</div>
 			</div>
 		</header>

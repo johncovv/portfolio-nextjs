@@ -42,3 +42,8 @@
 		display: none;
 	}
 }
+
+.toggles {
+	display: flex;
+	gap: 8px;
+}

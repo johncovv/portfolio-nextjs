@@ -1,36 +1,30 @@
-.group {
+.button,
+.block {
 	display: flex;
-	padding: 2px;
-	border: 1px solid var(--border);
+	align-items: center;
+	justify-content: center;
 	border-radius: 8px;
-	font-size: 12px;
-}
-
-.option {
-	padding: 6px 10px;
-	border-radius: 6px;
-	color: var(--muted);
-}
-
-.option:hover {
-	text-decoration: none;
+	font-size: 13px;
+	font-weight: 500;
 	color: var(--text);
 }
 
-.option[aria-current='true'] {
-	background: var(--chip);
-	color: var(--text);
+.button {
+	width: 44px;
+	height: 44px;
+	border: 1px solid var(--border);
 }
 
 .block {
 	flex: 1;
+	height: 46px;
+	border: 1px solid var(--border-2);
 	font-size: 14px;
+	font-weight: 400;
 }
 
-.block .option {
-	flex: 1;
-	height: 40px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+.button:hover,
+.block:hover {
+	text-decoration: none;
+	border-color: var(--muted);
 }

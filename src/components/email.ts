@@ -1,4 +1,4 @@
 // Kept encoded so the address never appears in the HTML that scrapers harvest.
-const ENCODED = 'Y29udGFjdEBqb2huY292di5kZXY=';
+const ENCODED = 'bWFpbEBqb25hdGhhc29saXZlaXJhLmNvbS5icg==';
 
 export const decodeEmail = () => atob(ENCODED);

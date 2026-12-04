@@ -62,7 +62,12 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
 	const t = getDictionary(lang);
 
 	return (
-		<html lang={htmlLang[lang]} className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+		<html
+			lang={htmlLang[lang]}
+			data-scroll-behavior="smooth"
+			className={`${sans.variable} ${mono.variable}`}
+			suppressHydrationWarning
+		>
 			<head>
 				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
 			</head>

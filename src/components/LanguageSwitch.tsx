@@ -1,31 +1,37 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { LOCALE_COOKIE, locales, type Locale } from '@/i18n/config';
+import { LOCALE_COOKIE, type Locale } from '@/i18n/config';
 import styles from './LanguageSwitch.module.css';
 
-export function LanguageSwitch({ lang, label, block }: { lang: Locale; label: string; block?: boolean }) {
+const target: Record<Locale, { lang: Locale; short: string; long: string; label: string }> = {
+	pt: { lang: 'en', short: 'EN', long: 'English', label: 'Switch to English' },
+	en: { lang: 'pt', short: 'PT', long: 'Português', label: 'Mudar para português' },
+};
+
+/**
+ * Plain <a> on purpose: each locale has its own root layout, so this is always a full
+ * page load, and letting the client router try first is what made the page jump.
+ *
+ * A single button that switches to the other language, same size as the theme toggle. */
+export function LanguageSwitch({ lang, block }: { lang: Locale; block?: boolean }) {
 	const pathname = usePathname();
 	const rest = pathname.replace(/^\/(en|pt)(?=\/|$)/, '');
+	const next = target[lang];
 
 	return (
-		<div role="group" aria-label={label} className={`${styles.group} ${block ? styles.block : ''}`}>
-			{locales.map((l) => (
-				<Link
-					key={l}
-					href={`/${l}${rest}`}
-					hrefLang={l}
-					aria-current={l === lang ? 'true' : undefined}
-					className={styles.option}
-					onClick={() => {
-						document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
-					}}
-				>
-					{l.toUpperCase()}
-				</Link>
-			))}
-		</div>
+		<a
+			href={`/${next.lang}${rest}`}
+			hrefLang={next.lang}
+			lang={next.lang}
+			aria-label={next.label}
+			className={block ? styles.block : styles.button}
+			onClick={() => {
+				document.cookie = `${LOCALE_COOKIE}=${next.lang}; path=/; max-age=31536000; samesite=lax`;
+			}}
+		>
+			{block ? next.long : next.short}
+		</a>
 	);
 }

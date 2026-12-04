@@ -61,7 +61,7 @@ export function MobileNav({ lang, t }: { lang: Locale; t: Labels }) {
 							</Link>
 						))}
 						<div className={styles.options}>
-							<LanguageSwitch lang={lang} label={t.nav.language} block />
+							<LanguageSwitch lang={lang} block />
 							<button type="button" className={styles.themeButton} onClick={toggleTheme}>
 								<span className={styles.toLight}>{t.theme.toLight}</span>
 								<span className={styles.toDark}>{t.theme.toDark}</span>
