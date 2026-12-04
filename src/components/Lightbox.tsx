@@ -179,6 +179,7 @@ export function Lightbox({ images, name, labels }: { images: Shot[]; name: strin
 					{shot && (
 						<div
 							key={shot.src.src}
+							ref={frame}
 							className={styles.frame}
 							style={{ aspectRatio: `${shot.src.width} / ${shot.src.height}` }}
 						>
