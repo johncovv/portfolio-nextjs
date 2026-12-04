@@ -1,7 +1,8 @@
 import type { StaticImageData } from 'next/image';
 
 import type { L, Locale } from '@/i18n/config';
-import faseProTracking from '@/assets/projects/fase-pro/acompanhamento.webp';
+import faseProEntry from '@/assets/projects/fase-pro/entrada.webp';
+import faseProHome from '@/assets/projects/fase-pro/inicio.webp';
 import proac01 from '@/assets/projects/proac/01.webp';
 import proac02 from '@/assets/projects/proac/02.webp';
 import proac03 from '@/assets/projects/proac/03.webp';
@@ -109,6 +110,7 @@ const sources: ProjectSource[] = [
 		url: 'https://fase.pro/',
 		company: { pt: 'Produto · BNP Soluções em TI', en: 'Product · BNP Soluções em TI' },
 		role: { pt: 'Desenvolvedor principal', en: 'Lead developer' },
+		stack: ['C#', '.NET', 'TypeScript', 'Next.js', 'React', 'PostgreSQL', 'Redis', 'Kubernetes'],
 		description: {
 			pt: [
 				'O Fase Pro é a nova geração do Fase. Ele foi pensado para órgãos públicos, principalmente prefeituras, gerirem editais de fomento do começo ao fim em um só lugar, sem planilhas e com cada etapa registrada.',
@@ -163,7 +165,14 @@ const sources: ProjectSource[] = [
 				'Designed for WCAG 2.2 AA accessibility guidelines',
 			],
 		},
-		images: [shot(faseProTracking, 'Acompanhamento de uma etapa de avaliação', 'Tracking an evaluation stage')],
+		images: [
+			shot(faseProEntry, 'Entrada do portal do agente cultural', 'Applicant portal sign-in'),
+			shot(
+				faseProHome,
+				'Início do agente cultural, com propostas e editais em destaque',
+				'Applicant home, with proposals and featured calls',
+			),
+		],
 		partners: [BNP],
 	},
 	{
