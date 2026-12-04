@@ -45,6 +45,8 @@
 .scroller {
 	height: 100%;
 	overflow-y: auto;
+	/* The slide-in briefly pushes the image sideways; never show a scrollbar for it. */
+	overflow-x: hidden;
 	overscroll-behavior: contain;
 	display: flex;
 	flex-direction: column;
