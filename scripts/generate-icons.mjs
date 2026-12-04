@@ -7,7 +7,7 @@ const source = readFileSync(new URL('../src/components/logo-paths.ts', import.me
 const block = source.slice(source.indexOf('export const markPaths'), source.indexOf('/** Full'));
 const paths = [...block.matchAll(/d: '([^']+)',?(\s*accent: true)?/g)].map((m) => ({ d: m[1], accent: !!m[2] }));
 if (paths.length !== 2) throw new Error(`expected 2 mark paths, found ${paths.length}`);
-const accent = { dark: '#6E9BFF', light: '#2F5FD0' };
+const accent = { dark: '#FF933B', light: '#FF933B' };
 
 const BG = '#0A0A0A';
 const FG = '#EDEDED';

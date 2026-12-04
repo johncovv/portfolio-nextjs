@@ -1,7 +1,7 @@
 export type LogoPath = { d: string; accent?: boolean };
 
-/** Second brand colour, used on the accent strokes of both logos. */
-export const logoAccent = { dark: '#6E9BFF', light: '#2F5FD0' };
+/** Second brand colour (the original orange), used on the accent strokes of both logos. */
+export const logoAccent = { dark: '#FF933B', light: '#FF933B' };
 
 /** Compact "JC" mark, for small spaces (mobile bar, favicon). */
 export const markViewBox = '0 0 1058 750';
