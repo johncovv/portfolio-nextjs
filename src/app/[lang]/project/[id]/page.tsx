@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
-import Image, { type StaticImageData } from 'next/image';
+import type { StaticImageData } from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { Lightbox } from '@/components/Lightbox';
+import { ProgressiveImage } from '@/components/ProgressiveImage';
 import { ProjectLogo } from '@/components/ProjectLogo';
 import { getProject, nextProject, projectIds } from '@/data/projects';
 import { site } from '@/data/site';
@@ -132,12 +133,10 @@ export default async function ProjectPage({ params }: Props) {
 					data-tall={isTall(cover.src, 16 / 9) || undefined}
 					className={styles.cover}
 				>
-					<Image
+					<ProgressiveImage
 						src={cover.src}
 						alt={`${project.name}: ${cover.title}`}
-						fill
 						sizes="(max-width: 960px) 100vw, 912px"
-						placeholder="blur"
 						preload
 					/>
 				</a>
@@ -202,12 +201,10 @@ export default async function ProjectPage({ params }: Props) {
 						{shots.map((g, i) => (
 							<figure key={g.src.src} className={styles.figure}>
 								<a href={g.src.src} data-gallery-index={i + 1}>
-									<Image
+									<ProgressiveImage
 										src={g.src}
 										alt={`${project.name}: ${g.title}`}
-										fill
 										sizes="(max-width: 640px) 100vw, 448px"
-										placeholder="blur"
 									/>
 								</a>
 								<figcaption>{g.title}</figcaption>
@@ -221,7 +218,7 @@ export default async function ProjectPage({ params }: Props) {
 				<Lightbox
 					images={project.images}
 					name={project.name}
-					labels={{ close: t.close, previous: t.previous, next: t.nextImage }}
+					labels={{ close: t.close, previous: t.previous, next: t.nextImage, scroll: t.scroll }}
 				/>
 			)}
 

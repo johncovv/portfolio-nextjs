@@ -41,6 +41,7 @@ const pt = {
 		close: 'Fechar',
 		previous: 'Anterior',
 		nextImage: 'Próxima',
+		scroll: 'Rolar para baixo',
 	},
 	notFound: {
 		title: 'Página não encontrada',
@@ -96,6 +97,7 @@ const en: Dictionary = {
 		close: 'Close',
 		previous: 'Previous',
 		nextImage: 'Next',
+		scroll: 'Scroll down',
 	},
 	notFound: {
 		title: 'Page not found',

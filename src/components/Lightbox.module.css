@@ -33,12 +33,17 @@
 	font-variant-numeric: tabular-nums;
 }
 
-/* Long screenshots scroll inside this area, like the original gallery. */
-.scroller {
+.viewport {
+	position: relative;
 	flex: 1;
 	min-height: 0;
 	width: min(1100px, calc(100% - 144px));
 	margin: 0 auto;
+}
+
+/* Long screenshots scroll inside this area, like the original gallery. */
+.scroller {
+	height: 100%;
 	overflow-y: auto;
 	overscroll-behavior: contain;
 	display: flex;
@@ -46,13 +51,18 @@
 	border-radius: 8px;
 }
 
-.image {
-	display: block;
+.frame {
+	position: relative;
+	flex-shrink: 0;
 	width: 100%;
-	height: auto;
 	margin: auto 0;
+	overflow: hidden;
 	border-radius: 8px;
 	background: #111;
+}
+
+.hidden {
+	display: none;
 }
 
 .caption {
@@ -95,7 +105,7 @@
 }
 
 @media (max-width: 640px) {
-	.scroller {
+	.viewport {
 		width: calc(100% - 16px);
 	}
 
@@ -116,5 +126,36 @@
 
 	.next {
 		right: calc(50% - 52px);
+	}
+}
+
+/* Shown while the image continues below: a fade with a down chevron. */
+.more {
+	position: absolute;
+	inset: auto 0 0;
+	height: 96px;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	padding-bottom: 12px;
+	border: 0;
+	border-radius: 0 0 8px 8px;
+	background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.75));
+	color: #ededed;
+}
+
+.more svg {
+	animation: nudge 1.6s ease-in-out infinite;
+}
+
+@keyframes nudge {
+	50% {
+		transform: translateY(4px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.more svg {
+		animation: none;
 	}
 }

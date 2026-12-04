@@ -1,0 +1,19 @@
+.layer {
+	object-fit: cover;
+	object-position: top;
+}
+
+.full {
+	opacity: 0;
+	transition: opacity 0.35s ease-out;
+}
+
+.loaded {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.full {
+		transition: none;
+	}
+}

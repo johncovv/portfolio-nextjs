@@ -3,11 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image, { type StaticImageData } from 'next/image';
 
-import { ArrowLeftIcon, ArrowRightIcon, CloseIcon } from './icons';
+import { ArrowLeftIcon, ArrowRightIcon, ChevronDownIcon, CloseIcon } from './icons';
+import { ProgressiveImage } from './ProgressiveImage';
 import styles from './Lightbox.module.css';
 
 type Shot = { src: StaticImageData; title: string };
-type Labels = { close: string; previous: string; next: string };
+type Labels = { close: string; previous: string; next: string; scroll: string };
+
+const SIZES = '(max-width: 1100px) 100vw, 1100px';
 
 /**
  * Full-screen viewer for the screenshots on a project page. The thumbnails stay
@@ -19,6 +22,22 @@ export function Lightbox({ images, name, labels }: { images: Shot[]; name: strin
 	const touchX = useRef<number | null>(null);
 	const scroller = useRef<HTMLDivElement>(null);
 	const [index, setIndex] = useState(0);
+	const [more, setMore] = useState(false);
+
+	// Whether the current image continues below the visible area.
+	const measure = useCallback(() => {
+		const el = scroller.current;
+		if (el) setMore(el.scrollHeight - el.scrollTop - el.clientHeight > 8);
+	}, []);
+
+	useEffect(() => {
+		const el = scroller.current;
+		if (!el) return;
+		const observer = new ResizeObserver(measure);
+		observer.observe(el);
+		for (const child of Array.from(el.children)) observer.observe(child);
+		return () => observer.disconnect();
+	}, [index, measure]);
 
 	const show = useCallback((i: number) => {
 		setIndex(i);
@@ -77,19 +96,37 @@ export function Lightbox({ images, name, labels }: { images: Shot[]; name: strin
 				</button>
 			</div>
 
-			<div
-				ref={scroller}
-				className={styles.scroller}
-				onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
-			>
-				{shot && (
-					<Image
-						key={shot.src.src}
-						src={shot.src}
-						alt={`${name}: ${shot.title}`}
-						sizes="(max-width: 1100px) 100vw, 1100px"
-						className={styles.image}
-					/>
+			<div className={styles.viewport}>
+				<div
+					ref={scroller}
+					className={styles.scroller}
+					onScroll={measure}
+					onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
+				>
+					{shot && (
+						<div
+							key={shot.src.src}
+							className={styles.frame}
+							style={{ aspectRatio: `${shot.src.width} / ${shot.src.height}` }}
+						>
+							<ProgressiveImage src={shot.src} alt={`${name}: ${shot.title}`} sizes={SIZES} />
+						</div>
+					)}
+					{/* Warm up the neighbours so previous/next show instantly. */}
+					{many &&
+						[images[(index + 1) % images.length], images[(index - 1 + images.length) % images.length]].map((n) => (
+							<Image key={n.src.src} src={n.src} alt="" sizes={SIZES} loading="eager" className={styles.hidden} />
+						))}
+				</div>
+				{more && (
+					<button
+						type="button"
+						className={styles.more}
+						aria-label={labels.scroll}
+						onClick={() => scroller.current?.scrollBy({ top: scroller.current.clientHeight * 0.8, behavior: 'smooth' })}
+					>
+						<ChevronDownIcon size={22} />
+					</button>
 				)}
 			</div>
 			<p className={styles.caption}>{shot?.title}</p>
