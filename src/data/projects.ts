@@ -467,7 +467,7 @@ const sources: ProjectSource[] = [
 			],
 		},
 		partners: [
-			{ name: 'Lucas Nicolau', url: 'https://ndev.cf/', job: { pt: 'Back-end em PHP.', en: 'PHP back-end.' } },
+			{ name: 'Lucas Nicolau', url: 'https://lucxs.com/', job: { pt: 'Back-end em PHP.', en: 'PHP back-end.' } },
 		],
 		images: [
 			shot(mpAuto01, 'Home'),
