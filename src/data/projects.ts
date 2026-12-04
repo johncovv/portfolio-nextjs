@@ -3,7 +3,6 @@ import type { StaticImageData } from 'next/image';
 import type { L, Locale } from '@/i18n/config';
 import faseProEntry from '@/assets/projects/fase-pro/entrada.webp';
 import faseProHome from '@/assets/projects/fase-pro/inicio.webp';
-import faseProMobile from '@/assets/projects/fase-pro/celular.webp';
 import faseProProposal from '@/assets/projects/fase-pro/proposta.webp';
 import proac01 from '@/assets/projects/proac/01.webp';
 import proac02 from '@/assets/projects/proac/02.webp';
@@ -175,7 +174,6 @@ const sources: ProjectSource[] = [
 				'Applicant home, with proposals and featured calls',
 			),
 			shot(faseProProposal, 'Central da proposta enviada', 'Submitted proposal overview'),
-			shot(faseProMobile, 'Início do agente cultural no celular', 'Applicant home on mobile'),
 		],
 		partners: [BNP],
 	},
