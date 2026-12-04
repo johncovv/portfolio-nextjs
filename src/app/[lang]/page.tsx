@@ -6,7 +6,7 @@ import { GitHubIcon, LinkedInIcon } from '@/components/icons';
 import { ProjectList } from '@/components/ProjectList';
 import { ProjectLogo } from '@/components/ProjectLogo';
 import { getProjects } from '@/data/projects';
-import { aiTools, getSiteContent, site, skills, socials, socialUrl } from '@/data/site';
+import { getSiteContent, site, skills, socials, socialUrl } from '@/data/site';
 import { htmlLang, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/ui';
 import { absolute, jsonLd } from '@/lib/seo';
@@ -165,9 +165,6 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 						</li>
 					))}
 				</ol>
-				<p className={styles.tools}>
-					{t.ai.tools}: {aiTools}
-				</p>
 			</section>
 
 			<section id="stack" className={`container ${styles.section}`} aria-labelledby="stack-title">

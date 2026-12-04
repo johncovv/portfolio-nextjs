@@ -110,18 +110,16 @@ const aiPractices: L<{ title: string; intro: string; items: Array<{ title: strin
 	},
 };
 
-export const aiTools = 'Claude Code, OpenAI, Microsoft Foundry';
-
 const stack: L<Array<{ group: string; items: string[] }>> = {
 	pt: [
-		{ group: 'Linguagens', items: ['TypeScript', 'Python', 'C#', 'JavaScript'] },
+		{ group: 'Linguagens', items: ['TypeScript', 'Python', 'C#'] },
 		{ group: 'Front-end', items: ['React', 'Next.js', 'Angular'] },
 		{ group: 'Back-end', items: ['Node.js', '.NET', 'PostgreSQL', 'MongoDB'] },
 		{ group: 'IA', items: ['Claude Code', 'OpenAI', 'Microsoft Foundry', 'Agentes e automações'] },
 		{ group: 'Infra e ferramentas', items: ['Azure', 'AWS', 'DigitalOcean', 'Servidores VPS', 'Git · GitHub'] },
 	],
 	en: [
-		{ group: 'Languages', items: ['TypeScript', 'Python', 'C#', 'JavaScript'] },
+		{ group: 'Languages', items: ['TypeScript', 'Python', 'C#'] },
 		{ group: 'Front-end', items: ['React', 'Next.js', 'Angular'] },
 		{ group: 'Back-end', items: ['Node.js', '.NET', 'PostgreSQL', 'MongoDB'] },
 		{ group: 'AI', items: ['Claude Code', 'OpenAI', 'Microsoft Foundry', 'Agents and automation'] },

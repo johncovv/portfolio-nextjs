@@ -231,12 +231,6 @@
 	color: var(--subtle);
 }
 
-.tools {
-	margin: 16px 0 0;
-	font-size: 13px;
-	color: var(--subtle);
-}
-
 /* Stack */
 
 .stack {

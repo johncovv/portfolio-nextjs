@@ -24,7 +24,6 @@ const pt = {
 		showArchived: 'Ver projetos antigos ({n})',
 		hideArchived: 'Ocultar projetos antigos',
 	},
-	ai: { tools: 'Ferramentas' },
 	contact: {
 		title: 'Vamos conversar',
 		text: 'Projetos, vagas ou uma troca de ideias — respondo por e-mail ou LinkedIn.',
@@ -77,7 +76,6 @@ const en: Dictionary = {
 		showArchived: 'Show older projects ({n})',
 		hideArchived: 'Hide older projects',
 	},
-	ai: { tools: 'Tools' },
 	contact: {
 		title: "Let's talk",
 		text: 'Projects, roles or just an exchange of ideas — I reply by e-mail or LinkedIn.',
