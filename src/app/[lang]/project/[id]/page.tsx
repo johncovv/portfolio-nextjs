@@ -122,17 +122,6 @@ export default async function ProjectPage({ params }: Props) {
 						{hostOf(project.url)} ↗
 					</a>
 				)}
-				{project.github && (
-					<a
-						href={project.github}
-						target="_blank"
-						aria-describedby="new-tab"
-						rel="noopener"
-						className={styles.external}
-					>
-						GitHub ↗
-					</a>
-				)}
 			</div>
 
 			{cover && (

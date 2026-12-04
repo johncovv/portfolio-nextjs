@@ -50,7 +50,6 @@ interface ProjectSource {
 	featured?: boolean;
 	logo: { src?: string; alt: string; darkTile?: boolean };
 	url?: string;
-	github?: string;
 	company?: L;
 	role?: L;
 	stack?: string[];
@@ -73,7 +72,6 @@ export interface Project {
 	featured?: boolean;
 	logo: ProjectSource['logo'];
 	url?: string;
-	github?: string;
 	company?: string;
 	role?: string;
 	stack?: string[];
