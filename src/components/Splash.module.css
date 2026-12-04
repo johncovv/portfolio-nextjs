@@ -73,36 +73,60 @@
 	}
 }
 
-/* Option C: the JC mark opens into the wordmark. */
+/* Option C: the wordmark's J and C start together as the "JC" mark, centred and
+   larger, then slide apart to their places (J travels right to left, C barely
+   moves) while the other letters grow in around them.
+   Offsets are in the wordmark's viewBox units: J spans x 76-310 and C 991-1241,
+   so with a 30-unit gap the pair is centred when J moves +628 and C -23. */
 
 .c {
-	animation: fade-out 0.45s ease-in 1.8s forwards;
+	animation: fade-out 0.45s ease-in 2s forwards;
 }
 
-.c .mark,
 .c .logo {
-	grid-area: 1 / 1;
+	animation: settle-c 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.75s both;
 }
 
-.c .mark {
-	width: min(18vw, 84px);
-	height: auto;
+.c .partJ,
+.c .partC {
 	opacity: 0;
 	animation:
-		mark-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards,
-		mark-out 0.35s ease-in 0.75s forwards;
+		appear 0.45s ease-out forwards,
+		spread 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.75s forwards;
 }
 
-.c .logo {
-	clip-path: inset(0 50% 0 50%);
+.c .partJ {
+	transform: translateX(628px);
+}
+
+.c .partC {
+	transform: translateX(-23px);
+}
+
+.c .rest {
 	opacity: 0;
-	animation: open 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.8s forwards;
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.95s + var(--i) * 45ms) forwards;
 }
 
-@keyframes mark-in {
+@keyframes appear {
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes spread {
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes grow {
 	from {
 		opacity: 0;
-		transform: scale(0.7);
+		transform: scale(0.4);
 	}
 	to {
 		opacity: 1;
@@ -110,25 +134,12 @@
 	}
 }
 
-@keyframes mark-out {
-	to {
-		opacity: 0;
-		transform: scale(1.25);
-		filter: blur(4px);
-	}
-}
-
-@keyframes open {
+@keyframes settle-c {
 	from {
-		opacity: 0;
-		clip-path: inset(0 50% 0 50%);
-	}
-	30% {
-		opacity: 1;
+		transform: scale(1.45);
 	}
 	to {
-		opacity: 1;
-		clip-path: inset(0 0 0 0);
+		transform: scale(1);
 	}
 }
 
