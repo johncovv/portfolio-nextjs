@@ -4,9 +4,11 @@ Portfólio pessoal de Jonathas Oliveira — Next.js 16 (App Router), CSS Modules
 
 ## Rodando
 
+Requer Node 24+ (`.node-version` usa o 26) e [Bun](https://bun.sh).
+
 ```bash
-yarn
-yarn dev
+bun install
+bun run dev
 ```
 
 ## Onde editar
@@ -17,7 +19,7 @@ yarn dev
 
 ## Scripts
 
-- `yarn build` — build de produção (inclui typecheck).
-- `yarn lint` — ESLint.
-- `yarn format` — Prettier.
-- `node scripts/generate-icons.mjs` — regenera favicon, ícones do app e `icon.svg` a partir de `src/components/logo-paths.ts`.
+- `bun run build` — build de produção (inclui typecheck).
+- `bun run lint` — ESLint.
+- `bun run format` — Prettier.
+- `bun scripts/generate-icons.mjs` — regenera favicon, ícones do app e `icon.svg` a partir de `src/components/logo-paths.ts`.
