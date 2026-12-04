@@ -3,11 +3,18 @@ import Image from 'next/image';
 import type { Project } from '@/data/projects';
 import styles from './ProjectLogo.module.css';
 
-export function ProjectLogo({ logo, size = 40 }: { logo: Project['logo']; size?: number }) {
+/** Shows the logo in a tile, or the name's initial when there is no logo. */
+export function ProjectLogo({ logo, name, size = 40 }: { logo: Project['logo']; name: string; size?: number }) {
 	const inner = Math.round(size * 0.65);
 	return (
 		<span className={`${styles.tile} ${logo.darkTile ? styles.dark : ''}`} style={{ width: size, height: size }}>
-			<Image src={logo.src} alt={logo.alt} width={inner} height={inner} className={styles.img} />
+			{logo.src ? (
+				<Image src={logo.src} alt={logo.alt} width={inner} height={inner} className={styles.img} />
+			) : (
+				<span className={styles.initial} style={{ fontSize: Math.round(size * 0.42) }} aria-hidden="true">
+					{name.charAt(0)}
+				</span>
+			)}
 		</span>
 	);
 }

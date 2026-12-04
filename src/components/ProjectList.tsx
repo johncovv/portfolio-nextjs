@@ -37,7 +37,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 				{shown.map((p) => (
 					<li key={p.id}>
 						<Link href={`/project/${p.id}`} className={styles.row}>
-							<ProjectLogo logo={p.logo} />
+							<ProjectLogo logo={p.logo} name={p.name} />
 							<span className={styles.main}>
 								<span className={styles.name}>{p.name}</span>
 								<span className={styles.summary}>{p.summary}</span>

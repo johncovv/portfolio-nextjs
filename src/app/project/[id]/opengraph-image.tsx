@@ -15,7 +15,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
 	return renderOg({
 		title: project.name,
 		subtitle: project.tagline,
-		logo: await publicDataUri(project.logo.src),
+		logo: project.logo.src && (await publicDataUri(project.logo.src)),
 		footer: site.name,
 	});
 }

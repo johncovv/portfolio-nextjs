@@ -59,7 +59,7 @@ export default async function ProjectPage({ params }: Props) {
 			</Link>
 
 			<div className={styles.title}>
-				<ProjectLogo logo={project.logo} size={48} />
+				<ProjectLogo logo={project.logo} name={project.name} size={48} />
 				<h1>{project.name}</h1>
 			</div>
 			<p className={styles.tagline}>{project.tagline}</p>
@@ -143,7 +143,7 @@ export default async function ProjectPage({ params }: Props) {
 						{project.usedBy.map((c) => (
 							<li key={c.name}>
 								<a href={c.url} target="_blank" rel="noopener" className={styles.row}>
-									<ProjectLogo logo={{ src: c.logo, alt: c.alt }} />
+									<ProjectLogo logo={{ src: c.logo, alt: c.alt }} name={c.name} />
 									<span className={styles.rowName}>{c.name}</span>
 									<span className={`mono ${styles.host}`}>{hostOf(c.url)}</span>
 								</a>
@@ -208,7 +208,7 @@ export default async function ProjectPage({ params }: Props) {
 				<Link href={`/project/${next.id}`} className={styles.next}>
 					<span className={styles.nextLabel}>Próximo projeto</span>
 					<span className={styles.spacer} />
-					<ProjectLogo logo={next.logo} />
+					<ProjectLogo logo={next.logo} name={next.name} />
 					<span className={styles.nextName}>{next.name} →</span>
 				</Link>
 			)}

@@ -1,9 +1,9 @@
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { CopyEmailButton } from '@/components/CopyEmailButton';
 import { GitHubIcon, LinkedInIcon } from '@/components/icons';
 import { ProjectList } from '@/components/ProjectList';
+import { ProjectLogo } from '@/components/ProjectLogo';
 import { projects } from '@/data/projects';
 import { aiPractices, site, socials, socialUrl, stack, timeline } from '@/data/site';
 import styles from './page.module.css';
@@ -75,7 +75,7 @@ export default function Home() {
 				<div className={styles.card}>
 					<div className={styles.cardHead}>
 						<div className={styles.cardTitle}>
-							<Image src={featured.logo.src} alt={featured.logo.alt} width={48} height={48} />
+							<ProjectLogo logo={featured.logo} name={featured.name} size={48} />
 							<div>
 								<div className={styles.cardName}>{featured.name}</div>
 								<div className={styles.muted}>{featured.summary}</div>

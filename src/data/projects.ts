@@ -13,7 +13,7 @@ export interface Project {
 	/** Older work, hidden behind "Ver projetos antigos". */
 	archived?: boolean;
 	featured?: boolean;
-	logo: { src: string; alt: string; darkTile?: boolean };
+	logo: { src?: string; alt: string; darkTile?: boolean };
 	url?: string;
 	github?: string;
 	design?: { type: 'Figma'; url: string };
@@ -23,7 +23,7 @@ export interface Project {
 	description: string[];
 	features?: string[];
 	highlights?: string[];
-	usedBy?: Array<{ name: string; url: string; logo: string; alt: string }>;
+	usedBy?: Array<{ name: string; url: string; logo?: string; alt: string }>;
 	images?: Array<{ title: string; url: string }>;
 	partners?: Array<{ name: string; url: string; job?: string }>;
 }
@@ -92,7 +92,7 @@ export const projects: Project[] = [
 		tagline: 'Plataforma de gestão de fomento cultural, do edital à prestação de contas.',
 		category: 'produto',
 		status: 'prod',
-		logo: { src: logo('fase-pro.svg'), alt: 'Logo do Fase' },
+		logo: { alt: 'Fase' },
 		company: 'Produto · BNP Soluções',
 		stack: ['TypeScript'],
 		description: [
@@ -136,8 +136,7 @@ export const projects: Project[] = [
 			{
 				name: 'Sistema de editais da APAA',
 				url: 'https://editaisapaa.org.br/',
-				logo: logo('fase-pro.svg'),
-				alt: 'Logo do Fase',
+				alt: 'APAA',
 			},
 		],
 		partners: [BNP],
