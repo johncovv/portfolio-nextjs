@@ -7,6 +7,16 @@
 	justify-content: center;
 	background: var(--bg);
 	pointer-events: none;
+	animation: lift 0.7s cubic-bezier(0.7, 0, 0.2, 1) 1.45s forwards;
+}
+
+.layers {
+	display: grid;
+	animation: away 0.45s ease-in 1.4s forwards;
+}
+
+.layers > * {
+	grid-area: 1 / 1;
 }
 
 .logo {
@@ -23,466 +33,52 @@
 	fill: var(--logo-accent);
 }
 
-.layers {
-	display: grid;
-}
-
-.layers > * {
-	grid-area: 1 / 1;
-}
-
-@keyframes fade-out {
-	to {
-		opacity: 0;
-		visibility: hidden;
-	}
-}
-
-/* B · strokes rise into place, then a curtain lift. */
-
-.b {
-	animation: b-lift 0.7s cubic-bezier(0.7, 0, 0.2, 1) 1.55s forwards;
-}
-
-.b .logo {
-	animation: b-away 0.5s ease-in 1.5s forwards;
-}
-
-.b .logo path {
+/* A faint copy appears first... */
+.dim {
 	opacity: 0;
-	transform-box: fill-box;
-	transform-origin: center bottom;
-	animation: b-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 60ms) forwards;
+	animation: dim 0.35s ease-out forwards;
 }
 
-@keyframes b-rise {
-	from {
-		opacity: 0;
-		transform: translateY(40%) scaleY(0.85);
-		filter: blur(6px);
-	}
+/* ...then the full-colour copy is revealed by a soft glow moving left to right. */
+.shine {
+	mask-image: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.2) 50%, transparent 60%);
+	mask-size: 300% 100%;
+	mask-position: 100% 0;
+	animation: sweep 1s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+}
+
+@keyframes dim {
 	to {
-		opacity: 1;
-		transform: none;
-		filter: blur(0);
+		opacity: 0.18;
 	}
 }
 
-@keyframes b-away {
+@keyframes sweep {
+	to {
+		mask-position: 0 0;
+	}
+}
+
+@keyframes away {
 	to {
 		opacity: 0;
 		transform: translateY(-24px);
 	}
 }
 
-@keyframes b-lift {
+@keyframes lift {
 	to {
 		transform: translateY(-100%);
 		visibility: hidden;
 	}
 }
 
-/* E · the J and C slide in from opposite sides and lock together. */
-
-.e {
-	animation: fade-out 0.45s ease-in 1.5s forwards;
-}
-
-.mark {
-	width: min(28vw, 120px);
-	height: auto;
-	overflow: visible;
-	animation: e-pop 0.5s ease-in 1.4s forwards;
-}
-
-.e .j,
-.e .c {
-	opacity: 0;
-	animation: e-in 0.75s cubic-bezier(0.34, 1.4, 0.5, 1) 0.1s forwards;
-}
-
-.e .j {
-	transform: translateX(-4000px);
-}
-
-.e .c {
-	transform: translateX(4000px);
-	animation-delay: 0.2s;
-}
-
-@keyframes e-in {
-	60% {
-		opacity: 1;
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
-}
-
-@keyframes e-pop {
-	to {
-		opacity: 0;
-		transform: scale(1.35);
-	}
-}
-
-/* F · outline first, then the colour fills up from the bottom. */
-
-.f {
-	animation: fade-out 0.45s ease-in 1.75s forwards;
-}
-
-.outline {
-	fill: none;
-	stroke: var(--muted);
-	stroke-width: 4;
-	opacity: 0;
-	animation: f-outline 0.4s ease-out forwards;
-}
-
-.fill {
-	clip-path: inset(100% 0 0 0);
-	animation: f-fill 1s cubic-bezier(0.6, 0, 0.3, 1) 0.4s forwards;
-}
-
-@keyframes f-outline {
-	to {
-		opacity: 1;
-	}
-}
-
-@keyframes f-fill {
-	to {
-		clip-path: inset(0 0 0 0);
-	}
-}
-
-/* G · the logo fades in, then the screen splits open from the middle. */
-
-.g {
-	background: transparent;
-	animation: g-done 0s linear 2s forwards;
-}
-
-.g::before,
-.g::after {
-	content: '';
-	position: absolute;
-	left: 0;
-	right: 0;
-	height: 50.5%;
-	background: var(--bg);
-	animation: 0.65s cubic-bezier(0.7, 0, 0.2, 1) 1.3s forwards;
-}
-
-.g::before {
-	top: 0;
-	animation-name: g-up;
-}
-
-.g::after {
-	bottom: 0;
-	animation-name: g-down;
-}
-
-.g .logo {
-	position: relative;
-	z-index: 1;
-	opacity: 0;
-	animation:
-		g-in 0.7s ease-out 0.1s forwards,
-		fade-out 0.3s ease-in 1.15s forwards;
-}
-
-@keyframes g-in {
-	from {
-		opacity: 0;
-		transform: scale(0.92);
-	}
-	to {
-		opacity: 1;
-		transform: scale(1);
-	}
-}
-
-@keyframes g-up {
-	to {
-		transform: translateY(-100%);
-	}
-}
-
-@keyframes g-down {
-	to {
-		transform: translateY(100%);
-	}
-}
-
-@keyframes g-done {
-	to {
-		visibility: hidden;
-	}
-}
-
-/* H · each stroke flips up in a quick cascade, then the whole logo settles. */
-
-.h {
-	animation: fade-out 0.45s ease-in 1.6s forwards;
-}
-
-.h .logo {
-	animation: h-settle 0.5s ease-in 1.5s forwards;
-}
-
-.h .logo path {
-	transform-box: fill-box;
-	transform-origin: center;
-	transform: scaleY(0);
-	animation: h-flip 0.45s cubic-bezier(0.34, 1.5, 0.6, 1) calc(0.1s + var(--i) * 70ms) forwards;
-}
-
-@keyframes h-flip {
-	to {
-		transform: scaleY(1);
-	}
-}
-
-@keyframes h-settle {
-	to {
-		transform: scale(0.9);
-		opacity: 0;
-	}
-}
-
-/* I · a dim logo lights up as a glow sweeps across, then the screen closes like an iris. */
-
-.i {
-	clip-path: circle(150% at 50% 50%);
-	animation: i-iris 0.7s cubic-bezier(0.7, 0, 0.3, 1) 1.45s forwards;
-}
-
-.dim {
-	opacity: 0;
-	animation: i-dim 0.35s ease-out forwards;
-}
-
-.shine {
-	mask-image: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.2) 50%, transparent 60%);
-	mask-size: 300% 100%;
-	mask-position: 100% 0;
-	animation: i-sweep 1s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
-}
-
-@keyframes i-dim {
-	to {
-		opacity: 0.18;
-	}
-}
-
-@keyframes i-sweep {
-	to {
-		mask-position: 0 0;
-	}
-}
-
-@keyframes i-iris {
-	to {
-		clip-path: circle(0% at 50% 50%);
-		visibility: hidden;
-	}
-}
-
-/* I2 · same glow sweep, then a plain fade. */
-
-.i2 {
-	animation: fade-out 0.5s ease-in 1.45s forwards;
-}
-
-/* I3 · same glow sweep, then the screen slides up like B's curtain. */
-
-.i3 {
-	animation: b-lift 0.7s cubic-bezier(0.7, 0, 0.2, 1) 1.45s forwards;
-}
-
-.i3 .layers {
-	animation: b-away 0.45s ease-in 1.4s forwards;
-}
-
-/* I4 · same glow sweep, then the logo drifts back and the screen fades with it. */
-
-.i4 {
-	animation: fade-out 0.55s ease-in 1.5s forwards;
-}
-
-.i4 .layers {
-	animation: i4-back 0.7s cubic-bezier(0.4, 0, 0.2, 1) 1.35s forwards;
-}
-
-@keyframes i4-back {
-	to {
-		opacity: 0;
-		transform: scale(0.92);
-		filter: blur(3px);
-	}
-}
-
-/* J · the logo zooms down from very close and out of focus. */
-
-.j .logo {
-	animation:
-		j-zoom 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-		fade-out 0.4s ease-in 1.5s forwards;
-}
-
-.j {
-	animation: fade-out 0.45s ease-in 1.6s forwards;
-}
-
-@keyframes j-zoom {
-	from {
-		opacity: 0;
-		transform: scale(5);
-		filter: blur(14px);
-	}
-	40% {
-		opacity: 1;
-	}
-	to {
-		opacity: 1;
-		transform: scale(1);
-		filter: blur(0);
-	}
-}
-
-/* K · the logo fades in, then five vertical blinds lift one after another. */
-
-.k {
-	background: transparent;
-	animation: g-done 0s linear 2.1s forwards;
-}
-
-.bars {
-	position: absolute;
-	inset: 0;
-	display: flex;
-}
-
-.bars span {
-	flex: 1;
-	margin-right: -1px;
-	background: var(--bg);
-	animation: k-up 0.55s cubic-bezier(0.7, 0, 0.2, 1) calc(1.2s + var(--b) * 70ms) forwards;
-}
-
-.k .logo {
-	position: relative;
-	z-index: 1;
-	opacity: 0;
-	animation:
-		g-in 0.7s ease-out 0.1s forwards,
-		fade-out 0.3s ease-in 1.05s forwards;
-}
-
-@keyframes k-up {
-	to {
-		transform: translateY(-100%);
-	}
-}
-
-/* L · the strokes bob in like a wave, then settle and fade. */
-
-.l {
-	animation: fade-out 0.45s ease-in 1.7s forwards;
-}
-
-.l .logo path {
-	opacity: 0;
-	transform-box: fill-box;
-	animation: l-wave 0.9s cubic-bezier(0.3, 0, 0.3, 1) calc(var(--i) * 65ms) forwards;
-}
-
-@keyframes l-wave {
-	0% {
-		opacity: 0;
-		transform: translateY(60%);
-	}
-	45% {
-		opacity: 1;
-		transform: translateY(-18%);
-	}
-	70% {
-		transform: translateY(6%);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-/* M · the strokes start spread apart and blurred, and converge into the logo. */
-
-.m {
-	animation: fade-out 0.45s ease-in 1.6s forwards;
-}
-
-.m .logo path {
-	opacity: 0;
-	animation: m-converge 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
-}
-
-@keyframes m-converge {
-	from {
-		opacity: 0;
-		transform: translateX(var(--dx));
-		filter: blur(10px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-		filter: blur(0);
-	}
-}
-
-/* N · the JC mark spins in on its vertical axis, then the screen wipes away to the right. */
-
-.n {
-	clip-path: inset(0 0 0 0);
-	animation: n-wipe 0.6s cubic-bezier(0.7, 0, 0.2, 1) 1.4s forwards;
-}
-
-.n .mark {
-	animation: n-spin 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-}
-
-@keyframes n-spin {
-	from {
-		opacity: 0;
-		transform: perspective(600px) rotateY(-180deg) scale(0.6);
-	}
-	50% {
-		opacity: 1;
-	}
-	to {
-		opacity: 1;
-		transform: perspective(600px) rotateY(0) scale(1);
-	}
-}
-
-@keyframes n-wipe {
-	to {
-		clip-path: inset(0 0 0 100%);
-		visibility: hidden;
-	}
-}
-
-/* Skipped on in-site navigations and for reduced motion, unless forced by the lab. */
-
-:global(html[data-intro='off']) .splash:not(.forced) {
+:global(html[data-intro='off']) .splash {
 	display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.splash:not(.forced) {
+	.splash {
 		display: none;
 	}
 }
