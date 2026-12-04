@@ -151,24 +151,20 @@ html:has(dialog[open]) {
 	button:active {
 		transform: scale(0.97);
 	}
-
-	/* Sections and list items rise in as they scroll into view (where supported). */
-	@supports (animation-timeline: view()) {
-		main section,
-		main li,
-		footer > .container {
-			animation: reveal linear both;
-			animation-timeline: view();
-			animation-range: entry 0% entry 35%;
-		}
-	}
 }
 
-@keyframes reveal {
-	from {
-		opacity: 0;
-		transform: translateY(16px);
-	}
+/* Set by ScrollReveal on content below the fold. */
+.reveal {
+	opacity: 0;
+	transform: translateY(28px);
+	transition:
+		opacity 0.6s ease-out,
+		transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal.revealed {
+	opacity: 1;
+	transform: none;
 }
 
 @keyframes fade-in {

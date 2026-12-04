@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { MobileNav } from '@/components/MobileNav';
+import { ScrollReveal } from '@/components/ScrollReveal';
 import { Splash } from '@/components/Splash';
 import { themeScript } from '@/components/theme';
 import { site } from '@/data/site';
@@ -94,6 +95,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
 				<span id="new-tab" hidden>
 					{t.a11y.newTab}
 				</span>
+				<ScrollReveal />
 				<MobileNav lang={lang} t={{ nav: t.nav, theme: t.theme }} />
 			</body>
 		</html>
