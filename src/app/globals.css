@@ -199,3 +199,24 @@ html:has(dialog[open]) {
 		transition-duration: 0.01ms !important;
 	}
 }
+
+.skip-link {
+	position: fixed;
+	top: 8px;
+	left: 8px;
+	z-index: 200;
+	padding: 10px 16px;
+	border-radius: 8px;
+	background: var(--btn);
+	color: var(--btn-text);
+	font-size: 14px;
+	transform: translateY(-200%);
+}
+
+.skip-link:focus {
+	transform: none;
+}
+
+main:focus {
+	outline: none;
+}

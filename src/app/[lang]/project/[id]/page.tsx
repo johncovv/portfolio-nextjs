@@ -105,7 +105,7 @@ export default async function ProjectPage({ params }: Props) {
 			</Link>
 
 			<div className={styles.title}>
-				<ProjectLogo logo={project.logo} name={project.name} size={48} />
+				<ProjectLogo logo={project.logo} name={project.name} size={48} decorative />
 				<h1>{project.name}</h1>
 			</div>
 			<p className={styles.tagline}>{project.tagline}</p>
@@ -118,12 +118,18 @@ export default async function ProjectPage({ params }: Props) {
 				{project.company && <span>{project.company}</span>}
 				{project.role && <span>{project.role}</span>}
 				{project.url && (
-					<a href={project.url} target="_blank" rel="noopener" className={styles.external}>
+					<a href={project.url} target="_blank" aria-describedby="new-tab" rel="noopener" className={styles.external}>
 						{hostOf(project.url)} ↗
 					</a>
 				)}
 				{project.github && (
-					<a href={project.github} target="_blank" rel="noopener" className={styles.external}>
+					<a
+						href={project.github}
+						target="_blank"
+						aria-describedby="new-tab"
+						rel="noopener"
+						className={styles.external}
+					>
 						GitHub ↗
 					</a>
 				)}
@@ -187,8 +193,8 @@ export default async function ProjectPage({ params }: Props) {
 					<ul className={styles.list}>
 						{project.usedBy.map((c) => (
 							<li key={c.name}>
-								<a href={c.url} target="_blank" rel="noopener" className={styles.row}>
-									<ProjectLogo logo={{ src: c.logo, alt: c.alt }} name={c.name} />
+								<a href={c.url} target="_blank" aria-describedby="new-tab" rel="noopener" className={styles.row}>
+									<ProjectLogo logo={{ src: c.logo, alt: c.alt }} name={c.name} decorative />
 									<span className={styles.rowName}>{c.name}</span>
 									<span className={`mono ${styles.host}`}>{hostOf(c.url)}</span>
 								</a>
@@ -245,7 +251,7 @@ export default async function ProjectPage({ params }: Props) {
 					<ul className={styles.list}>
 						{project.partners.map((p) => (
 							<li key={p.name} className={styles.partner}>
-								<a href={p.url} target="_blank" rel="noopener" className={styles.rowName}>
+								<a href={p.url} target="_blank" aria-describedby="new-tab" rel="noopener" className={styles.rowName}>
 									{p.name}
 								</a>
 								{p.job && <span className={styles.job}>{p.job}</span>}
@@ -259,7 +265,7 @@ export default async function ProjectPage({ params }: Props) {
 				<Link href={`/${lang}/project/${next.id}`} className={styles.next}>
 					<span className={styles.nextLabel}>{t.next}</span>
 					<span className={styles.spacer} />
-					<ProjectLogo logo={next.logo} name={next.name} />
+					<ProjectLogo logo={next.logo} name={next.name} decorative />
 					<span className={styles.nextName}>{next.name} →</span>
 				</Link>
 			)}

@@ -49,6 +49,11 @@ const pt = {
 		home: 'Voltar ao início',
 		projects: 'Ver projetos',
 	},
+	a11y: {
+		skip: 'Pular para o conteúdo',
+		newTab: '(abre em nova aba)',
+		results: '{n} projetos',
+	},
 	footer: { navigation: 'Navegação', projects: 'Projetos', elsewhere: 'Redes', top: 'Voltar ao topo ↑' },
 	status: { prod: 'Em produção', dev: 'Em desenvolvimento', off: 'Fora do ar' },
 	categories: { all: 'Todos', produto: 'Produtos', gov: 'Governo de SP', pref: 'Prefeitura de SP', cli: 'Clientes' },
@@ -104,6 +109,11 @@ const en: Dictionary = {
 		text: 'The address may have changed or no longer exists.',
 		home: 'Back to home',
 		projects: 'See projects',
+	},
+	a11y: {
+		skip: 'Skip to content',
+		newTab: '(opens in a new tab)',
+		results: '{n} projects',
 	},
 	footer: { navigation: 'Navigation', projects: 'Projects', elsewhere: 'Elsewhere', top: 'Back to top ↑' },
 	status: { prod: 'In production', dev: 'In development', off: 'Offline' },

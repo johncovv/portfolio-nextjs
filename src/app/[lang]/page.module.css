@@ -385,3 +385,7 @@
 		border-color: var(--border-2);
 	}
 }
+
+.cardName {
+	margin: 0;
+}

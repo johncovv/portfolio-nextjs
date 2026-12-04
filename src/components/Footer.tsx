@@ -63,7 +63,7 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
 					<ul>
 						{socials.map((s) => (
 							<li key={s.name}>
-								<a href={s.url} target="_blank" rel="noopener me">
+								<a href={s.url} target="_blank" aria-describedby="new-tab" rel="noopener me">
 									{s.name} ↗
 								</a>
 							</li>

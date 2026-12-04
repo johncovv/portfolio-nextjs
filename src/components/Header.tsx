@@ -4,6 +4,7 @@ import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/ui';
 import { LanguageSwitch } from './LanguageSwitch';
 import { Wordmark } from './Logo';
+import { SectionNav } from './SectionNav';
 import { ThemeToggle } from './ThemeToggle';
 import styles from './Header.module.css';
 
@@ -22,13 +23,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
 					<Wordmark />
 				</Link>
 				<div className={styles.actions}>
-					<nav aria-label={t.nav.sections} className={styles.nav}>
-						{sections.map((s) => (
-							<Link key={s.id} href={`/${lang}#${s.id}`}>
-								{s.label}
-							</Link>
-						))}
-					</nav>
+					<SectionNav lang={lang} sections={sections} label={t.nav.sections} className={styles.nav} />
 					<div className={styles.toggles}>
 						<LanguageSwitch lang={lang} />
 						<ThemeToggle label={t.theme.toggle} />

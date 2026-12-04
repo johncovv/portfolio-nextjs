@@ -75,10 +75,24 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 						{t.hero.contact}
 					</a>
 					<CopyEmailButton labels={t.hero} className={styles.secondary} />
-					<a href={socialUrl('GitHub')} aria-label="GitHub" className={styles.icon} target="_blank" rel="noopener">
+					<a
+						href={socialUrl('GitHub')}
+						aria-label="GitHub"
+						className={styles.icon}
+						target="_blank"
+						aria-describedby="new-tab"
+						rel="noopener"
+					>
 						<GitHubIcon />
 					</a>
-					<a href={socialUrl('LinkedIn')} aria-label="LinkedIn" className={styles.icon} target="_blank" rel="noopener">
+					<a
+						href={socialUrl('LinkedIn')}
+						aria-label="LinkedIn"
+						className={styles.icon}
+						target="_blank"
+						aria-describedby="new-tab"
+						rel="noopener"
+					>
 						<LinkedInIcon />
 					</a>
 				</div>
@@ -91,9 +105,9 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 				<div className={styles.card}>
 					<div className={styles.cardHead}>
 						<div className={styles.cardTitle}>
-							<ProjectLogo logo={featured.logo} name={featured.name} size={48} />
+							<ProjectLogo logo={featured.logo} name={featured.name} size={48} decorative />
 							<div>
-								<div className={styles.cardName}>{featured.name}</div>
+								<h3 className={styles.cardName}>{featured.name}</h3>
 								<div className={styles.muted}>{featured.summary}</div>
 							</div>
 						</div>
@@ -128,7 +142,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 				<ProjectList
 					projects={projects}
 					lang={lang}
-					t={{ nav: t.nav, projects: t.projects, status: t.status, categories: t.categories }}
+					t={{ nav: t.nav, projects: t.projects, status: t.status, categories: t.categories, a11y: t.a11y }}
 				/>
 			</section>
 
@@ -195,7 +209,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 						<EmailLink className={styles.email} />
 						<div className={styles.socials}>
 							{socials.map((s) => (
-								<a key={s.name} href={s.url} target="_blank" rel="noopener me">
+								<a key={s.name} href={s.url} target="_blank" aria-describedby="new-tab" rel="noopener me">
 									{s.name}
 								</a>
 							))}

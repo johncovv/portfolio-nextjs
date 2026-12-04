@@ -58,3 +58,7 @@
 	display: flex;
 	gap: 8px;
 }
+
+.nav a[aria-current] {
+	color: var(--text);
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 import type { Locale } from '@/i18n/config';
@@ -9,6 +9,7 @@ import { ArrowUpIcon, CloseIcon, MenuIcon } from './icons';
 import { LanguageSwitch } from './LanguageSwitch';
 import { Logo } from './Logo';
 import { toggleTheme } from './theme';
+import { useActiveSection } from './useActiveSection';
 import styles from './MobileNav.module.css';
 
 type Labels = Pick<Dictionary, 'nav' | 'theme'>;
@@ -25,6 +26,9 @@ export function MobileNav({ lang, t }: { lang: Locale; t: Labels }) {
 	];
 
 	const [open, setOpen] = useState(false);
+	const toggle = useRef<HTMLButtonElement>(null);
+	const sheet = useRef<HTMLDivElement>(null);
+	const active = useActiveSection([...primary, ...more].map((s) => s.id));
 	const [scrolled, setScrolled] = useState(false);
 
 	useEffect(() => {
@@ -36,7 +40,13 @@ export function MobileNav({ lang, t }: { lang: Locale; t: Labels }) {
 
 	useEffect(() => {
 		if (!open) return;
-		const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+		// Move focus into the menu, and back to its button when Esc closes it.
+		sheet.current?.querySelector<HTMLElement>('a, button')?.focus();
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key !== 'Escape') return;
+			setOpen(false);
+			toggle.current?.focus();
+		};
 		window.addEventListener('keydown', onKey);
 		return () => window.removeEventListener('keydown', onKey);
 	}, [open]);
@@ -54,7 +64,7 @@ export function MobileNav({ lang, t }: { lang: Locale; t: Labels }) {
 			{open && (
 				<>
 					<div className={styles.backdrop} onClick={close} aria-hidden="true" />
-					<div id="mobile-menu" className={styles.sheet}>
+					<div id="mobile-menu" ref={sheet} className={styles.sheet}>
 						{more.map((s) => (
 							<Link key={s.id} href={`/${lang}#${s.id}`} className={styles.sheetLink} onClick={close}>
 								{s.label}
@@ -76,11 +86,18 @@ export function MobileNav({ lang, t }: { lang: Locale; t: Labels }) {
 					<Logo width={31} height={22} />
 				</Link>
 				{primary.map((s) => (
-					<Link key={s.id} href={`/${lang}#${s.id}`} className={styles.link} onClick={close}>
+					<Link
+						key={s.id}
+						href={`/${lang}#${s.id}`}
+						className={styles.link}
+						aria-current={active === s.id ? 'location' : undefined}
+						onClick={close}
+					>
 						{s.label}
 					</Link>
 				))}
 				<button
+					ref={toggle}
 					type="button"
 					className={styles.menuButton}
 					onClick={() => setOpen(!open)}

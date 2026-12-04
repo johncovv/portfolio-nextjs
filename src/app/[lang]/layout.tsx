@@ -83,9 +83,17 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
 			<body>
 				<Splash />
 				<span id="top" />
+				<a href="#content" className="skip-link">
+					{t.a11y.skip}
+				</a>
 				<Header lang={lang} t={t} />
-				<main>{children}</main>
+				<main id="content" tabIndex={-1}>
+					{children}
+				</main>
 				<Footer lang={lang} t={t} />
+				<span id="new-tab" hidden>
+					{t.a11y.newTab}
+				</span>
 				<MobileNav lang={lang} t={{ nav: t.nav, theme: t.theme }} />
 			</body>
 		</html>

@@ -129,7 +129,10 @@ export function Lightbox({ images, name, labels }: { images: Shot[]; name: strin
 					</button>
 				)}
 			</div>
-			<p className={styles.caption}>{shot?.title}</p>
+			<p className={styles.caption} aria-live="polite">
+				{images.length > 1 && <span className="sr-only">{`${index + 1} / ${images.length}: `}</span>}
+				{shot?.title}
+			</p>
 
 			{many && (
 				<>

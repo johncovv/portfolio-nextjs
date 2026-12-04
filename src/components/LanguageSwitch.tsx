@@ -26,14 +26,14 @@ export function LanguageSwitch({ lang, block }: { lang: Locale; block?: boolean 
 			href={`/${next.lang}${rest}`}
 			hrefLang={next.lang}
 			lang={next.lang}
-			aria-label={next.label}
 			className={block ? styles.block : styles.button}
 			onClick={() => {
 				document.cookie = `${LOCALE_COOKIE}=${next.lang}; path=/; max-age=31536000; samesite=lax`;
 			}}
 		>
 			<GlobeIcon size={block ? 16 : 15} />
-			{block ? next.long : next.short}
+			<span aria-hidden="true">{block ? next.long : next.short}</span>
+			<span className="sr-only">{next.label}</span>
 		</a>
 	);
 }

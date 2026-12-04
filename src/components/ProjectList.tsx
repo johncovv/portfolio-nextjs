@@ -9,7 +9,7 @@ import type { Dictionary } from '@/i18n/ui';
 import { ProjectLogo } from './ProjectLogo';
 import styles from './ProjectList.module.css';
 
-type Labels = Pick<Dictionary, 'nav' | 'projects' | 'status' | 'categories'>;
+type Labels = Pick<Dictionary, 'nav' | 'projects' | 'status' | 'categories' | 'a11y'>;
 
 export function ProjectList({ projects, lang, t }: { projects: Project[]; lang: Locale; t: Labels }) {
 	const [filter, setFilter] = useState<ProjectCategory | 'all'>('all');
@@ -37,11 +37,15 @@ export function ProjectList({ projects, lang, t }: { projects: Project[]; lang: 
 				</div>
 			</div>
 
-			<ul className={styles.list}>
+			<p className="sr-only" aria-live="polite">
+				{t.a11y.results.replace('{n}', String(shown.length))}
+			</p>
+
+			<ul id="project-list" className={styles.list}>
 				{shown.map((p) => (
 					<li key={p.id}>
 						<Link href={`/${lang}/project/${p.id}`} className={styles.row}>
-							<ProjectLogo logo={p.logo} name={p.name} />
+							<ProjectLogo logo={p.logo} name={p.name} decorative />
 							<span className={styles.main}>
 								<span className={styles.name}>{p.name}</span>
 								<span className={styles.summary}>{p.summary}</span>
@@ -58,7 +62,13 @@ export function ProjectList({ projects, lang, t }: { projects: Project[]; lang: 
 			</ul>
 
 			{archivedCount > 0 && (
-				<button type="button" className={styles.archive} onClick={() => setShowArchived(!showArchived)}>
+				<button
+					type="button"
+					className={styles.archive}
+					aria-expanded={showArchived}
+					aria-controls="project-list"
+					onClick={() => setShowArchived(!showArchived)}
+				>
 					{showArchived ? t.projects.hideArchived : t.projects.showArchived.replace('{n}', String(archivedCount))}
 				</button>
 			)}

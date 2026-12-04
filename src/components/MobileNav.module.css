@@ -147,3 +147,7 @@
 		animation: pop-in 0.2s ease-out;
 	}
 }
+
+.link[aria-current] {
+	color: var(--text);
+}
