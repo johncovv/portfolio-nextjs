@@ -79,7 +79,8 @@
 }
 
 /* Screenshots sit in fixed-ratio frames; long ones are cropped from the top and
-   fade out at the bottom. The full image opens in the gallery. */
+   simply cropped in the thumbnails; the cover also fades out at the bottom. The
+   full image opens in the gallery. */
 .cover,
 .figure a {
 	position: relative;
@@ -99,8 +100,7 @@
 	object-position: top;
 }
 
-.cover[data-tall]::after,
-.figure a[data-tall]::after {
+.cover[data-tall]::after {
 	content: '';
 	position: absolute;
 	inset: auto 0 0;

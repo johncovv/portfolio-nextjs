@@ -201,7 +201,7 @@ export default async function ProjectPage({ params }: Props) {
 					<div className={styles.gallery}>
 						{shots.map((g, i) => (
 							<figure key={g.src.src} className={styles.figure}>
-								<a href={g.src.src} data-gallery-index={i + 1} data-tall={isTall(g.src, 16 / 10) || undefined}>
+								<a href={g.src.src} data-gallery-index={i + 1}>
 									<Image
 										src={g.src}
 										alt={`${project.name}: ${g.title}`}
