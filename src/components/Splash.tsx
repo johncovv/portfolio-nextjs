@@ -4,7 +4,7 @@ import styles from './Splash.module.css';
 /**
  * Intro animation: the wordmark is drawn stroke by stroke, filled, then the
  * overlay fades away. Pure CSS, so it runs before hydration and never blocks the
- * page; the theme script skips it after the first visit in a session.
+ * page; the theme script skips it on navigations within the site.
  */
 export function Splash() {
 	return (
