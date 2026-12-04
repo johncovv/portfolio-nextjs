@@ -17,6 +17,7 @@
 	--ok: #22c55e;
 	--warn: #f59e0b;
 	--off: #737373;
+	--logo-accent: #6e9bff;
 }
 
 [data-theme='light'] {
@@ -34,6 +35,7 @@
 	--btn-text: #ffffff;
 	--tile: #ffffff;
 	--tile-dark: #171717;
+	--logo-accent: #2f5fd0;
 }
 
 *,

@@ -2,14 +2,10 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 
+import { logoAccent, wordmarkPaths, wordmarkViewBox } from '@/components/logo-paths';
 import { site } from '@/data/site';
 
 export const ogSize = { width: 1200, height: 630 };
-
-const LOGO_PATHS = [
-	'M686,722.5Q631,695,600.49,645T570,530V220q0-66,30.5-116T686,27Q741,0,814,0T942,27q55,27,85.5,77T1058,220H908q0-43-24.5-66.5T814,130q-45,0-69.5,23.5T720,220V530q0,43,24.5,66.5T814,620q45,0,69.5-23.5T908,530h150q0,66-30.5,116T942,723q-55,27-128,27T686,722.5Z',
-	'M67.5,683.5Q0,621.5,0,514.5H150q0,47,27,74t73,27q46,0,73-26.5t27-72.5v-372H185V4.5H500v512q0,106-67.5,167.5T250,745.5Q135,745.5,67.5,683.5Z',
-];
 
 const MIME: Record<string, string> = { svg: 'image/svg+xml', png: 'image/png' };
 
@@ -44,9 +40,9 @@ export function renderOg({ title, subtitle, eyebrow, logo, chips, footer }: OgIn
 			}}
 		>
 			<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-				<svg viewBox="0 0 1058 750" width={62} height={44} fill="#EDEDED">
-					{LOGO_PATHS.map((d) => (
-						<path key={d} d={d} />
+				<svg viewBox={wordmarkViewBox} width={219} height={40}>
+					{wordmarkPaths.map((p) => (
+						<path key={p.d} d={p.d} fill={p.accent ? logoAccent.dark : '#EDEDED'} />
 					))}
 				</svg>
 				{eyebrow && <div style={{ fontSize: 24, color: '#8A8A8A' }}>{eyebrow}</div>}
