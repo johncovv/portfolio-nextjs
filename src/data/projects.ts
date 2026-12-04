@@ -99,8 +99,8 @@ const sources: ProjectSource[] = [
 			en: 'Public funding calls, from application to final report',
 		},
 		tagline: {
-			pt: 'A nova geração do Fase: gestão completa de editais públicos de fomento, com IA na conferência de documentos.',
-			en: 'The next generation of Fase: end-to-end management of public funding calls, with AI-assisted document checks.',
+			pt: 'Gestão completa de editais públicos de fomento, com IA na conferência de documentos.',
+			en: 'End-to-end management of public funding calls, with AI-assisted document checks.',
 		},
 		category: 'produto',
 		status: 'prod',
@@ -111,14 +111,14 @@ const sources: ProjectSource[] = [
 		role: { pt: 'Desenvolvedor principal', en: 'Lead developer' },
 		description: {
 			pt: [
-				'O Fase Pro é a nova geração do Fase, pensada para órgãos públicos — principalmente prefeituras — gerirem editais de fomento do começo ao fim em um só lugar, sem planilhas e com cada etapa registrada.',
-				'As etapas se ajustam ao instrumento do edital, como premiação, bolsa, termo de execução ou termo de colaboração. A IA lê o edital para sugerir uma configuração inicial e ajuda a conferir a originalidade das propostas, a autenticidade de documentos e a prestação de contas — sempre com a decisão final nas mãos da equipe.',
-				'O mesmo motor atende fomento à cultura, ao esporte, à educação e à indústria: muda a base legal, não as etapas.',
+				'O Fase Pro é a nova geração do Fase. Ele foi pensado para órgãos públicos, principalmente prefeituras, gerirem editais de fomento do começo ao fim em um só lugar, sem planilhas e com cada etapa registrada.',
+				'As etapas se ajustam ao instrumento do edital, como premiação, bolsa, termo de execução ou termo de colaboração. A IA lê o edital para sugerir uma configuração inicial e ajuda a conferir a originalidade das propostas, a autenticidade de documentos e a prestação de contas. A decisão final é sempre da equipe.',
+				'O mesmo sistema atende editais de cultura, esporte, educação e indústria, porque o que muda entre eles é a base legal, e não as etapas.',
 			],
 			en: [
-				'Fase Pro is the next generation of Fase, built for public bodies — mostly city governments — to run funding calls from start to finish in one place, without spreadsheets and with every step on record.',
-				'Stages adapt to the type of call, such as awards, grants or partnership agreements. AI reads the call to suggest an initial setup and helps check proposal originality, document authenticity and final financial reports — with the final decision always in the team’s hands.',
-				'The same engine serves funding for culture, sports, education and industry: the legal basis changes, the stages don’t.',
+				'Fase Pro is the next generation of Fase. It was built for public bodies, mostly city governments, to run funding calls from start to finish in one place, without spreadsheets and with every step on record.',
+				'Stages adapt to the type of call, such as awards, grants or partnership agreements. AI reads the call to suggest an initial setup and helps check proposal originality, document authenticity and final financial reports. The final decision always stays with the team.',
+				'The same system serves calls for culture, sports, education and industry, since what changes between them is the legal basis, not the stages.',
 			],
 		},
 		features: {
@@ -182,11 +182,11 @@ const sources: ProjectSource[] = [
 		description: {
 			pt: [
 				'O Fase é o núcleo por trás dos principais sistemas de gestão de fomento cultural do país, usado por órgãos públicos e privados.',
-				'Ele cobre o ciclo inteiro de um edital — da inscrição de projetos à prestação de contas — incluindo contratação com assinatura manual ou digital e gestão de recursos. Hoje evolui no Fase Pro.',
+				'Ele cobre o ciclo inteiro de um edital, da inscrição de projetos à prestação de contas, incluindo contratação com assinatura manual ou digital e gestão de recursos. Hoje o produto continua no Fase Pro.',
 			],
 			en: [
 				'Fase is the core behind some of the main cultural funding systems in Brazil, used by public and private organisations.',
-				'It covers the whole life of a funding call — from project applications to the final report — including contracting with handwritten or digital signatures and appeals. It now lives on as Fase Pro.',
+				'It covers the whole life of a funding call, from project applications to the final report, including contracting with handwritten or digital signatures and appeals. The product has since evolved into Fase Pro.',
 			],
 		},
 		features: {
@@ -258,11 +258,11 @@ const sources: ProjectSource[] = [
 		stack: ['TypeScript', 'Next.js', 'Ant Design'],
 		description: {
 			pt: [
-				'O Agenda Viva SP é um sistema financiado pela Secretaria de Cultura do Governo de São Paulo, projetado para reunir um extenso calendário de eventos — culturais, esportivos e outros — em todo o estado.',
+				'O Agenda Viva SP é um sistema financiado pela Secretaria de Cultura do Governo de São Paulo, projetado para reunir um extenso calendário de eventos culturais, esportivos e de outros tipos em todo o estado.',
 				'A plataforma centraliza o acesso a informações sobre atividades públicas e privadas.',
 			],
 			en: [
-				'Agenda Viva SP is funded by the São Paulo State Department of Culture and brings together a large calendar of events — cultural, sports and more — across the state.',
+				'Agenda Viva SP is funded by the São Paulo State Department of Culture and brings together a large calendar of cultural, sports and other events across the state.',
 				'The platform gives a single place to find information about public and private activities.',
 			],
 		},
@@ -274,7 +274,7 @@ const sources: ProjectSource[] = [
 		summary: { pt: 'Programa de Ação Cultural do Estado', en: 'São Paulo State cultural funding programme' },
 		tagline: {
 			pt: 'Sistema de inscrições do Programa de Ação Cultural do Estado de São Paulo.',
-			en: 'The application system for São Paulo State’s Cultural Action Programme.',
+			en: "The application system for São Paulo State's Cultural Action Programme.",
 		},
 		category: 'gov',
 		status: 'prod',
@@ -289,7 +289,7 @@ const sources: ProjectSource[] = [
 			],
 			en: [
 				'A project funded by the São Paulo State Department of Culture.',
-				'The Cultural Action Programme (Proac) is the state’s cultural incentive law, created in 2006 (Law 12,268/2006). Proac Expresso replaced the old public application system for cultural incentives.',
+				"The Cultural Action Programme (Proac) is the state's cultural incentive law, created in 2006 (Law 12,268/2006). Proac Expresso replaced the old public application system for cultural incentives.",
 			],
 		},
 		partners: [

@@ -125,7 +125,7 @@ export default async function ProjectPage({ params }: Props) {
 				<a href={cover.src.src} target="_blank" rel="noopener" className={styles.cover}>
 					<Image
 						src={cover.src}
-						alt={`${project.name} — ${cover.title}`}
+						alt={`${project.name}: ${cover.title}`}
 						sizes="(max-width: 960px) 100vw, 912px"
 						placeholder="blur"
 						preload
@@ -194,7 +194,7 @@ export default async function ProjectPage({ params }: Props) {
 								<a href={g.src.src} target="_blank" rel="noopener">
 									<Image
 										src={g.src}
-										alt={`${project.name} — ${g.title}`}
+										alt={`${project.name}: ${g.title}`}
 										sizes="(max-width: 640px) 100vw, 448px"
 										placeholder="blur"
 									/>

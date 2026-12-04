@@ -26,7 +26,7 @@ const pt = {
 	},
 	contact: {
 		title: 'Vamos conversar',
-		text: 'Projetos, vagas ou uma troca de ideias — respondo por e-mail ou LinkedIn.',
+		text: 'Se tiver um projeto, uma vaga ou só quiser trocar uma ideia, me chame por e-mail ou LinkedIn.',
 	},
 	project: {
 		back: '← Projetos',
@@ -78,7 +78,7 @@ const en: Dictionary = {
 	},
 	contact: {
 		title: "Let's talk",
-		text: 'Projects, roles or just an exchange of ideas — I reply by e-mail or LinkedIn.',
+		text: 'If you have a project, a role or just want to talk, reach me by e-mail or LinkedIn.',
 	},
 	project: {
 		back: '← Projects',

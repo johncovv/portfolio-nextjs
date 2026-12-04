@@ -12,7 +12,7 @@ export async function generateImageMetadata({ params }: { params: Params | Promi
 	return [
 		{
 			id: 'card',
-			alt: project ? `${project.name} — ${project.tagline}` : site.name,
+			alt: project ? `${project.name}: ${project.tagline}` : site.name,
 			size: ogSize,
 			contentType: 'image/png',
 		},

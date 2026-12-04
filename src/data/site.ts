@@ -12,8 +12,8 @@ export const site = {
 		en: 'Tech lead and full stack developer. End-to-end web products with TypeScript, Python and C#/.NET, using AI-assisted development.',
 	} as L,
 	intro: {
-		pt: 'Sou desenvolvedor full stack desde 2018 e, desde 2024, atuo como tech lead — cuidando de arquitetura, padrões e da evolução técnica do time, sem deixar de construir produtos web de ponta a ponta com TypeScript, Python e C#/.NET. Gosto de transformar processos complexos em sistemas simples de usar. No dia a dia também uso IA para acelerar o desenvolvimento, sempre com padrões e revisão que mantêm a qualidade.',
-		en: "I've been a full stack developer since 2018 and a tech lead since 2024 — looking after architecture, standards and the team's technical growth, while still building web products end to end with TypeScript, Python and C#/.NET. I like turning complex processes into systems that are simple to use. Day to day I also use AI to move faster, always with standards and review that keep quality high.",
+		pt: 'Sou desenvolvedor full stack desde 2018 e tech lead desde 2024. Cuido da arquitetura, dos padrões de código e da evolução técnica do time, e continuo desenvolvendo produtos web completos com TypeScript, Python e C#/.NET. Gosto de transformar processos complexos em sistemas simples de usar. No dia a dia uso IA para acelerar o desenvolvimento, com padrões e revisão de código para manter a qualidade.',
+		en: "I've been a full stack developer since 2018 and a tech lead since 2024. I look after architecture, code standards and the team's technical growth, and I still build complete web products with TypeScript, Python and C#/.NET. I like turning complex processes into systems that are simple to use. Day to day I use AI to speed up development, with standards and code review to keep quality high.",
 	} as L,
 };
 
@@ -29,34 +29,34 @@ export const socialUrl = (name: string) => socials.find((s) => s.name === name)!
 const timeline: L<Array<{ when: string; title: string; text: string }>> = {
 	pt: [
 		{
-			when: '2024 — hoje',
+			when: '2024 - hoje',
 			title: 'Tech Lead · BNP Soluções em TI',
-			text: 'Liderança técnica do time: arquitetura, padrões de código, revisão e entregas — incluindo a adoção de desenvolvimento assistido por IA com guardrails. Desenvolvedor principal do Fase Pro.',
+			text: 'Liderança técnica do time: arquitetura, padrões de código, revisão e entregas, incluindo a adoção de desenvolvimento assistido por IA com guardrails. Desenvolvedor principal do Fase Pro.',
 		},
 		{
-			when: '2021 — 2024',
+			when: '2021 - 2024',
 			title: 'Desenvolvedor Full Stack · BNP Soluções em TI',
 			text: 'Produtos para governo e cultura, como o Fase, o Proac e as plataformas da Lei Paulo Gustavo, com React, Angular, Next.js e Node.js em TypeScript.',
 		},
 		{
-			when: '2018 — 2021',
+			when: '2018 - 2021',
 			title: 'Desenvolvedor Full Stack · Autônomo',
 			text: 'Projetos sob demanda para clientes, como a vitrine de veículos da Mp Auto e o teatro online ExReality.',
 		},
 	],
 	en: [
 		{
-			when: '2024 — now',
+			when: '2024 - now',
 			title: 'Tech Lead · BNP Soluções em TI',
-			text: 'Technical leadership of the team: architecture, code standards, review and delivery — including the rollout of AI-assisted development with guardrails. Lead developer of Fase Pro.',
+			text: 'Technical leadership of the team: architecture, code standards, review and delivery, including the rollout of AI-assisted development with guardrails. Lead developer of Fase Pro.',
 		},
 		{
-			when: '2021 — 2024',
+			when: '2021 - 2024',
 			title: 'Full Stack Developer · BNP Soluções em TI',
 			text: 'Products for government and culture, such as Fase, Proac and the Lei Paulo Gustavo platforms, with React, Angular, Next.js and Node.js in TypeScript.',
 		},
 		{
-			when: '2018 — 2021',
+			when: '2018 - 2021',
 			title: 'Full Stack Developer · Freelance',
 			text: 'Projects for clients, such as the Mp Auto vehicle showcase and the ExReality online theatre.',
 		},
@@ -66,7 +66,7 @@ const timeline: L<Array<{ when: string; title: string; text: string }>> = {
 const aiPractices: L<{ title: string; intro: string; items: Array<{ title: string; text: string }> }> = {
 	pt: {
 		title: 'Desenvolvimento com IA',
-		intro: 'Também uso agentes de IA no dia a dia, com processo para manter velocidade e qualidade.',
+		intro: 'Uso agentes de IA no dia a dia com um processo definido, para ganhar velocidade sem perder qualidade.',
 		items: [
 			{
 				title: 'Padrões que o agente segue',
@@ -74,11 +74,11 @@ const aiPractices: L<{ title: string; intro: string; items: Array<{ title: strin
 			},
 			{
 				title: 'Guardrails antes do merge',
-				text: 'Tipagem, testes, lint e revisão automatizada barram o que não está certo — a IA acelera, o processo garante.',
+				text: 'Tipagem, testes, lint e revisão automatizada barram problemas antes de o código entrar.',
 			},
 			{
 				title: 'Planejar, executar, revisar',
-				text: 'Especificação e plano antes do código; tarefas pequenas e verificáveis, cada uma revisada.',
+				text: 'Especificação e plano antes do código, divididos em tarefas pequenas que são revisadas uma a uma.',
 			},
 			{
 				title: 'Automação com IA',
@@ -88,19 +88,19 @@ const aiPractices: L<{ title: string; intro: string; items: Array<{ title: strin
 	},
 	en: {
 		title: 'AI-assisted development',
-		intro: 'I also use AI agents every day, with a process that keeps both speed and quality.',
+		intro: "I use AI agents every day with a defined process, so moving faster doesn't cost quality.",
 		items: [
 			{
 				title: 'Standards the agent follows',
-				text: 'Project rules, conventions and context written for the AI, so generated code matches the team’s standards.',
+				text: "Project rules, conventions and context written for the AI, so generated code matches the team's standards.",
 			},
 			{
 				title: 'Guardrails before merge',
-				text: 'Types, tests, lint and automated review stop what isn’t right — AI speeds things up, the process keeps them safe.',
+				text: 'Types, tests, lint and automated review catch problems before code gets merged.',
 			},
 			{
 				title: 'Plan, execute, review',
-				text: 'Spec and plan before code; small, verifiable tasks, each one reviewed.',
+				text: 'Spec and plan before code, split into small tasks that are reviewed one by one.',
 			},
 			{
 				title: 'AI automation',

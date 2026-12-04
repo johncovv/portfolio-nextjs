@@ -74,7 +74,7 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
 
 			<div className={`container ${styles.bottom}`}>
 				<span>
-					© {site.firstYear}–{new Date().getFullYear()} {site.name}
+					© {site.firstYear}-{new Date().getFullYear()} {site.name}
 				</span>
 				<a href="#top">{t.footer.top}</a>
 			</div>
