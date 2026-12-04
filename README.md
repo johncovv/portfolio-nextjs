@@ -22,4 +22,4 @@ bun run dev
 - `bun run build` — build de produção (inclui typecheck).
 - `bun run lint` — ESLint.
 - `bun run format` — Prettier.
-- `bun scripts/generate-icons.mjs` — regenera favicon, ícones do app e `icon.svg` a partir de `src/components/logo-paths.ts`.
+- `bun scripts/generate-icons.mjs` — regenera favicon, `icon.svg`, ícones do manifest e os arquivos da marca em `public/brand` (SVG, PNG e JPG) a partir de `src/components/logo-paths.ts`.

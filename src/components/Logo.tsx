@@ -1,9 +1,20 @@
 import { markPaths, markViewBox, wordmarkPaths, wordmarkViewBox } from './logo-paths';
 
-/** The compact "JC" mark. */
-export function Logo({ width = 34, height = 24 }: { width?: number; height?: number }) {
+const ratio = (viewBox: string) => {
+	const [, , w, h] = viewBox.split(' ').map(Number);
+	return w / h;
+};
+
+/** The compact "JO." mark. */
+export function Logo({ height = 22 }: { height?: number }) {
 	return (
-		<svg viewBox={markViewBox} width={width} height={height} fill="currentColor" aria-hidden="true">
+		<svg
+			viewBox={markViewBox}
+			width={Math.round(height * ratio(markViewBox))}
+			height={height}
+			fill="currentColor"
+			aria-hidden="true"
+		>
 			{markPaths.map((p) => (
 				<path key={p.d} d={p.d} fill={p.accent ? 'var(--logo-accent)' : undefined} />
 			))}
@@ -11,13 +22,12 @@ export function Logo({ width = 34, height = 24 }: { width?: number; height?: num
 	);
 }
 
-/** The full "johncovv" wordmark, used where there is room for it. */
-export function Wordmark({ height = 22 }: { height?: number }) {
-	const [, , w, h] = wordmarkViewBox.split(' ').map(Number);
+/** The full "Jonathas Oliveira." wordmark, used where there is room for it. */
+export function Wordmark({ height = 18 }: { height?: number }) {
 	return (
 		<svg
 			viewBox={wordmarkViewBox}
-			width={Math.round((height * w) / h)}
+			width={Math.round(height * ratio(wordmarkViewBox))}
 			height={height}
 			fill="currentColor"
 			aria-hidden="true"

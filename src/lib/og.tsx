@@ -2,10 +2,29 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 
-import { logoAccent, wordmarkPaths, wordmarkViewBox } from '@/components/logo-paths';
+import {
+	logoAccent,
+	markPaths,
+	markViewBox,
+	wordmarkPaths,
+	wordmarkViewBox,
+	type LogoPath,
+} from '@/components/logo-paths';
 import { site } from '@/data/site';
 
 export const ogSize = { width: 1200, height: 630 };
+
+/** A logo at the given height, in the share-banner colours. */
+function brand(viewBox: string, paths: LogoPath[], height: number) {
+	const [, , w, h] = viewBox.split(' ').map(Number);
+	return (
+		<svg viewBox={viewBox} width={Math.round((height * w) / h)} height={height}>
+			{paths.map((p) => (
+				<path key={p.d} d={p.d} fill={p.accent ? logoAccent : '#EDEDED'} />
+			))}
+		</svg>
+	);
+}
 
 const MIME: Record<string, string> = { svg: 'image/svg+xml', png: 'image/png' };
 
@@ -16,7 +35,8 @@ export async function publicDataUri(path: string) {
 }
 
 type OgInput = {
-	title: string;
+	/** Leave out to use the full wordmark as the title (home banner). */
+	title?: string;
 	subtitle: string;
 	/** Small line above the title, e.g. "Project · In production". */
 	eyebrow?: string;
@@ -40,11 +60,7 @@ export function renderOg({ title, subtitle, eyebrow, logo, chips, footer }: OgIn
 			}}
 		>
 			<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-				<svg viewBox={wordmarkViewBox} width={219} height={40}>
-					{wordmarkPaths.map((p) => (
-						<path key={p.d} d={p.d} fill={p.accent ? logoAccent.dark : '#EDEDED'} />
-					))}
-				</svg>
+				{title ? brand(wordmarkViewBox, wordmarkPaths, 30) : brand(markViewBox, markPaths, 40)}
 				{eyebrow && <div style={{ fontSize: 24, color: '#8A8A8A' }}>{eyebrow}</div>}
 			</div>
 			<div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -66,9 +82,13 @@ export function renderOg({ title, subtitle, eyebrow, logo, chips, footer }: OgIn
 							<img src={logo} width={64} height={64} style={{ objectFit: 'contain' }} />
 						</div>
 					)}
-					<div style={{ fontSize: title.length > 18 ? 64 : 76, fontWeight: 600, letterSpacing: '-0.02em' }}>
-						{title}
-					</div>
+					{title ? (
+						<div style={{ fontSize: title.length > 18 ? 64 : 76, fontWeight: 600, letterSpacing: '-0.02em' }}>
+							{title}
+						</div>
+					) : (
+						brand(wordmarkViewBox, wordmarkPaths, 84)
+					)}
 				</div>
 				<div style={{ marginTop: 20, fontSize: 32, lineHeight: 1.35, color: '#A1A1A1', maxWidth: 1020 }}>
 					{subtitle}

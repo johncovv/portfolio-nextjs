@@ -83,7 +83,7 @@ export function MobileNav({ lang, t }: { lang: Locale; t: Labels }) {
 
 			<nav aria-label={t.nav.main} className={styles.bar}>
 				<Link href={`/${lang}`} aria-label={t.nav.home} className={styles.home} onClick={close}>
-					<Logo width={31} height={22} />
+					<Logo height={20} />
 				</Link>
 				{primary.map((s) => (
 					<Link

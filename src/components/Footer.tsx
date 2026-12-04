@@ -26,7 +26,7 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
 			<div className={`container ${styles.grid}`}>
 				<div className={styles.brand}>
 					<Link href={`/${lang}`} aria-label={t.nav.home} className={styles.logo}>
-						<Wordmark height={20} />
+						<Wordmark height={18} />
 					</Link>
 					<p className={styles.tagline}>
 						{site.role}

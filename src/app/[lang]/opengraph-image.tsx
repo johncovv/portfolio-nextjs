@@ -9,7 +9,6 @@ export function generateImageMetadata() {
 export default async function Image({ params }: { params: Promise<{ lang: Locale }> }) {
 	const { lang } = await params;
 	return renderOg({
-		title: site.name,
 		subtitle: site.role,
 		eyebrow: getSiteContent(lang).location,
 		chips: ['TypeScript', 'Python', 'C#/.NET', 'React', 'Next.js'],
