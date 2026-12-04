@@ -112,7 +112,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 							</div>
 						</div>
 						<Link href={`/${lang}/project/${featured.id}`} className={styles.small}>
-							{t.featured.caseStudy}
+							{t.featured.viewProject}
 						</Link>
 					</div>
 					<p className={styles.cardText}>{featured.tagline}</p>

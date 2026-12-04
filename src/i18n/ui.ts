@@ -17,7 +17,7 @@ const pt = {
 	},
 	theme: { toggle: 'Alternar tema', toLight: 'Tema claro', toDark: 'Tema escuro' },
 	hero: { contact: 'Entrar em contato', copy: 'Copiar e-mail', copied: 'Copiado!' },
-	featured: { title: 'Em destaque', caseStudy: 'Ver estudo de caso ↗', role: 'Meu papel' },
+	featured: { title: 'Em destaque', viewProject: 'Ver projeto →', role: 'Meu papel' },
 	projects: {
 		filter: 'Filtrar projetos',
 		empty: 'Nenhum projeto nesta categoria.',
@@ -78,7 +78,7 @@ const en: Dictionary = {
 	},
 	theme: { toggle: 'Toggle theme', toLight: 'Light theme', toDark: 'Dark theme' },
 	hero: { contact: 'Get in touch', copy: 'Copy e-mail', copied: 'Copied!' },
-	featured: { title: 'Featured', caseStudy: 'Read the case study ↗', role: 'My role' },
+	featured: { title: 'Featured', viewProject: 'View project →', role: 'My role' },
 	projects: {
 		filter: 'Filter projects',
 		empty: 'No projects in this category.',

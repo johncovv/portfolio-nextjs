@@ -111,7 +111,7 @@ const sources: ProjectSource[] = [
 		url: 'https://fase.pro/',
 		company: { pt: 'Produto · BNP Soluções em TI', en: 'Product · BNP Soluções em TI' },
 		role: { pt: 'Desenvolvedor principal', en: 'Lead developer' },
-		stack: ['C#', '.NET', 'TypeScript', 'Next.js', 'React', 'PostgreSQL', 'Redis', 'Kubernetes'],
+		stack: ['C#/.NET', 'TypeScript', 'Next.js', 'React', 'PostgreSQL', 'Redis', 'Kubernetes'],
 		description: {
 			pt: [
 				'O Fase Pro é a nova geração do Fase. Ele foi pensado para órgãos públicos, principalmente prefeituras, gerirem editais de fomento do começo ao fim em um só lugar, sem planilhas e com cada etapa registrada.',

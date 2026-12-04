@@ -1,7 +1,7 @@
 import type { L, Locale } from '@/i18n/config';
 
 export const site = {
-	url: 'https://johncovv.dev',
+	url: 'https://jonathasoliveira.com.br',
 	name: 'Jonathas Oliveira',
 	alias: 'johncovv',
 	role: 'Tech Lead · Full Stack',
@@ -112,24 +112,20 @@ const aiPractices: L<{ title: string; intro: string; items: Array<{ title: strin
 
 const stack: L<Array<{ group: string; items: string[] }>> = {
 	pt: [
-		{ group: 'Linguagens', items: ['TypeScript', 'Python', 'C#'] },
+		{ group: 'Linguagens', items: ['TypeScript', 'Python', 'C#/.NET'] },
 		{ group: 'Front-end', items: ['React', 'Next.js', 'Angular'] },
-		{ group: 'Back-end', items: ['Node.js', '.NET', 'PostgreSQL', 'MongoDB'] },
+		{ group: 'Back-end', items: ['Node.js', 'PostgreSQL', 'MongoDB'] },
 		{ group: 'IA', items: ['Claude Code', 'OpenAI', 'Microsoft Foundry', 'Agentes e automações'] },
-		{
-			group: 'Infra e ferramentas',
-			items: ['Azure', 'AWS', 'DigitalOcean', 'Servidores VPS', 'Git · GitHub', 'Azure DevOps'],
-		},
+		{ group: 'Infra', items: ['Azure', 'AWS', 'DigitalOcean', 'Servidores VPS'] },
+		{ group: 'Ferramentas', items: ['Git · GitHub', 'Azure DevOps'] },
 	],
 	en: [
-		{ group: 'Languages', items: ['TypeScript', 'Python', 'C#'] },
+		{ group: 'Languages', items: ['TypeScript', 'Python', 'C#/.NET'] },
 		{ group: 'Front-end', items: ['React', 'Next.js', 'Angular'] },
-		{ group: 'Back-end', items: ['Node.js', '.NET', 'PostgreSQL', 'MongoDB'] },
+		{ group: 'Back-end', items: ['Node.js', 'PostgreSQL', 'MongoDB'] },
 		{ group: 'AI', items: ['Claude Code', 'OpenAI', 'Microsoft Foundry', 'Agents and automation'] },
-		{
-			group: 'Infra and tools',
-			items: ['Azure', 'AWS', 'DigitalOcean', 'VPS servers', 'Git · GitHub', 'Azure DevOps'],
-		},
+		{ group: 'Infra', items: ['Azure', 'AWS', 'DigitalOcean', 'VPS servers'] },
+		{ group: 'Tools', items: ['Git · GitHub', 'Azure DevOps'] },
 	],
 };
 

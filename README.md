@@ -1,4 +1,4 @@
-# johncovv.dev
+# jonathasoliveira.com.br
 
 Portfólio pessoal de Jonathas Oliveira — Next.js 16 (App Router), CSS Modules e tema claro/escuro.
 
