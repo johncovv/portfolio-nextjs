@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 
 import { LOCALE_COOKIE, type Locale } from '@/i18n/config';
+import { GlobeIcon } from './icons';
 import styles from './LanguageSwitch.module.css';
 
 const target: Record<Locale, { lang: Locale; short: string; long: string; label: string }> = {
@@ -14,7 +15,7 @@ const target: Record<Locale, { lang: Locale; short: string; long: string; label:
  * Plain <a> on purpose: each locale has its own root layout, so this is always a full
  * page load, and letting the client router try first is what made the page jump.
  *
- * A single button that switches to the other language, same size as the theme toggle. */
+ * A single button that switches to the other language, same height as the theme toggle. */
 export function LanguageSwitch({ lang, block }: { lang: Locale; block?: boolean }) {
 	const pathname = usePathname();
 	const rest = pathname.replace(/^\/(en|pt)(?=\/|$)/, '');
@@ -31,6 +32,7 @@ export function LanguageSwitch({ lang, block }: { lang: Locale; block?: boolean 
 				document.cookie = `${LOCALE_COOKIE}=${next.lang}; path=/; max-age=31536000; samesite=lax`;
 			}}
 		>
+			<GlobeIcon size={block ? 16 : 15} />
 			{block ? next.long : next.short}
 		</a>
 	);
