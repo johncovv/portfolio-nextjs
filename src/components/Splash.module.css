@@ -7,23 +7,18 @@
 	justify-content: center;
 	background: var(--bg);
 	pointer-events: none;
-	animation: lift 0.7s cubic-bezier(0.7, 0, 0.2, 1) 1.55s forwards;
+}
+
+.stage {
+	position: relative;
+	display: grid;
+	place-items: center;
 }
 
 .logo {
 	width: min(64vw, 300px);
 	height: auto;
 	overflow: visible;
-	animation: away 0.5s ease-in 1.5s forwards;
-}
-
-/* Each stroke rises into place from a soft blur, one after the other; the accent
-   strokes come last. */
-.logo path {
-	opacity: 0;
-	transform-box: fill-box;
-	transform-origin: center bottom;
-	animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 60ms) forwards;
 }
 
 .base {
@@ -32,6 +27,23 @@
 
 .accent {
 	fill: var(--logo-accent);
+}
+
+/* Option B: strokes rise into place, then a curtain lift. */
+
+.b {
+	animation: lift 0.7s cubic-bezier(0.7, 0, 0.2, 1) 1.55s forwards;
+}
+
+.b .logo {
+	animation: away 0.5s ease-in 1.5s forwards;
+}
+
+.b .logo path {
+	opacity: 0;
+	transform-box: fill-box;
+	transform-origin: center bottom;
+	animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 60ms) forwards;
 }
 
 @keyframes rise {
@@ -54,10 +66,75 @@
 	}
 }
 
-/* The overlay slides up like a curtain to reveal the page. */
 @keyframes lift {
 	to {
 		transform: translateY(-100%);
+		visibility: hidden;
+	}
+}
+
+/* Option C: the JC mark opens into the wordmark. */
+
+.c {
+	animation: fade-out 0.45s ease-in 1.8s forwards;
+}
+
+.c .mark,
+.c .logo {
+	grid-area: 1 / 1;
+}
+
+.c .mark {
+	width: min(18vw, 84px);
+	height: auto;
+	opacity: 0;
+	animation:
+		mark-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards,
+		mark-out 0.35s ease-in 0.75s forwards;
+}
+
+.c .logo {
+	clip-path: inset(0 50% 0 50%);
+	opacity: 0;
+	animation: open 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.8s forwards;
+}
+
+@keyframes mark-in {
+	from {
+		opacity: 0;
+		transform: scale(0.7);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes mark-out {
+	to {
+		opacity: 0;
+		transform: scale(1.25);
+		filter: blur(4px);
+	}
+}
+
+@keyframes open {
+	from {
+		opacity: 0;
+		clip-path: inset(0 50% 0 50%);
+	}
+	30% {
+		opacity: 1;
+	}
+	to {
+		opacity: 1;
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+@keyframes fade-out {
+	to {
+		opacity: 0;
 		visibility: hidden;
 	}
 }
