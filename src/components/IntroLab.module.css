@@ -1,0 +1,40 @@
+.root {
+	padding-top: 72px;
+	padding-bottom: 120px;
+}
+
+.title {
+	margin: 0;
+	font-size: 32px;
+	font-weight: 600;
+}
+
+.text {
+	margin: 8px 0 0;
+	color: var(--muted);
+}
+
+.grid {
+	margin-top: 32px;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 12px;
+}
+
+.button {
+	height: 56px;
+	padding: 0 16px;
+	border: 1px solid var(--border-2);
+	border-radius: 10px;
+	background: var(--surface);
+	text-align: left;
+	font-size: 15px;
+}
+
+.button:hover {
+	border-color: var(--muted);
+}
+
+.button[aria-pressed='true'] {
+	border-color: var(--text);
+}
