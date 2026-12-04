@@ -83,7 +83,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
 				<span id="top" />
 				<Header lang={lang} t={t} />
 				<main>{children}</main>
-				<Footer />
+				<Footer lang={lang} t={t} />
 				<MobileNav lang={lang} t={{ nav: t.nav, theme: t.theme }} />
 			</body>
 		</html>

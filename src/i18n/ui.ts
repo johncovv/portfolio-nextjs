@@ -46,6 +46,7 @@ const pt = {
 		home: 'Voltar ao início',
 		projects: 'Ver projetos',
 	},
+	footer: { navigation: 'Navegação', projects: 'Projetos', elsewhere: 'Redes', top: 'Voltar ao topo ↑' },
 	status: { prod: 'Em produção', dev: 'Em desenvolvimento', off: 'Fora do ar' },
 	categories: { all: 'Todos', produto: 'Produtos', gov: 'Governo de SP', pref: 'Prefeitura de SP', cli: 'Clientes' },
 };
@@ -98,6 +99,7 @@ const en: Dictionary = {
 		home: 'Back to home',
 		projects: 'See projects',
 	},
+	footer: { navigation: 'Navigation', projects: 'Projects', elsewhere: 'Elsewhere', top: 'Back to top ↑' },
 	status: { prod: 'In production', dev: 'In development', off: 'Offline' },
 	categories: { all: 'All', produto: 'Products', gov: 'São Paulo State', pref: 'São Paulo City', cli: 'Clients' },
 };
