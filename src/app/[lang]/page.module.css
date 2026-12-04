@@ -280,6 +280,7 @@
 }
 
 .email {
+	overflow-wrap: anywhere;
 	font-size: 20px;
 	font-weight: 500;
 }

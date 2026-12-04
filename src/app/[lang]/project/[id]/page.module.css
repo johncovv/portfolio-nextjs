@@ -17,6 +17,8 @@
 
 .title h1 {
 	margin: 0;
+	min-width: 0;
+	overflow-wrap: anywhere;
 	font-size: 44px;
 	font-weight: 600;
 	letter-spacing: -0.02em;
@@ -140,6 +142,7 @@
 }
 
 .host {
+	overflow-wrap: anywhere;
 	font-size: 12px;
 	color: var(--subtle);
 }

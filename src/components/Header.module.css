@@ -37,6 +37,17 @@
 	color: var(--text);
 }
 
+@media (max-width: 860px) {
+	.actions,
+	.nav {
+		gap: 14px;
+	}
+
+	.nav {
+		font-size: 13px;
+	}
+}
+
 @media (max-width: 640px) {
 	.header {
 		display: none;
