@@ -1,4 +1,4 @@
-export type ProjectCategory = 'gov' | 'pref' | 'cli';
+export type ProjectCategory = 'produto' | 'gov' | 'pref' | 'cli';
 export type ProjectStatus = 'prod' | 'dev' | 'off';
 
 export interface Project {
@@ -19,9 +19,10 @@ export interface Project {
 	design?: { type: 'Figma'; url: string };
 	company?: string;
 	role?: string;
-	stack: string[];
+	stack?: string[];
 	description: string[];
 	features?: string[];
+	highlights?: string[];
 	usedBy?: Array<{ name: string; url: string; logo: string; alt: string }>;
 	images?: Array<{ title: string; url: string }>;
 	partners?: Array<{ name: string; url: string; job?: string }>;
@@ -29,6 +30,7 @@ export interface Project {
 
 export const categories: Array<{ key: ProjectCategory | 'all'; label: string }> = [
 	{ key: 'all', label: 'Todos' },
+	{ key: 'produto', label: 'Produtos' },
 	{ key: 'gov', label: 'Governo de SP' },
 	{ key: 'pref', label: 'Prefeitura de SP' },
 	{ key: 'cli', label: 'Clientes' },
@@ -47,19 +49,55 @@ export const projects: Project[] = [
 	{
 		id: 'fase-pro',
 		name: 'Fase Pro',
-		summary: 'Gestão de fomento cultural',
-		tagline: 'Plataforma de gestão de fomento cultural, do edital à prestação de contas.',
-		category: 'gov',
+		summary: 'Gestão de editais, da inscrição à prestação de contas',
+		tagline:
+			'A nova geração do Fase: gestão completa de editais públicos de fomento, com IA na conferência de documentos.',
+		category: 'produto',
 		status: 'prod',
 		featured: true,
 		logo: { src: logo('fase-pro.svg'), alt: 'Logo do Fase Pro' },
 		url: 'https://fase.pro/',
 		company: 'Produto · BNP Soluções',
-		role: '[SEU PAPEL]',
+		role: 'Desenvolvedor principal',
+		description: [
+			'O Fase Pro é a nova geração do Fase, pensada para órgãos públicos — principalmente prefeituras — gerirem editais de fomento do começo ao fim em um só lugar, sem planilhas e com cada etapa registrada.',
+			'As etapas se ajustam ao instrumento do edital, como premiação, bolsa, termo de execução ou termo de colaboração. A IA lê o edital para sugerir uma configuração inicial e ajuda a conferir a originalidade das propostas, a autenticidade de documentos e a prestação de contas — sempre com a decisão final nas mãos da equipe.',
+			'O mesmo motor atende fomento à cultura, ao esporte, à educação e à indústria: muda a base legal, não as etapas.',
+		],
+		features: [
+			'Inscrição com formulário configurável',
+			'Habilitação',
+			'Avaliação',
+			'Ranking',
+			'Recurso',
+			'Contratação',
+			'Execução',
+			'Prestação de contas',
+		],
+		highlights: [
+			'IA na conferência de documentos, com decisão sempre humana',
+			'Ambiente de ensaio para simular o edital antes de publicar',
+			'Mapa de alcance territorial das propostas e beneficiários',
+			'Trilha de auditoria com atas e pareceres versionados',
+			'Avisos automáticos de prazos',
+			'Transparência por padrão e sigilo de dados sensíveis (LGPD)',
+			'Desenhado para as diretrizes de acessibilidade WCAG 2.2 AA',
+		],
+		partners: [BNP],
+	},
+	{
+		id: 'fase',
+		name: 'Fase',
+		summary: 'Gestão de fomento cultural',
+		tagline: 'Plataforma de gestão de fomento cultural, do edital à prestação de contas.',
+		category: 'produto',
+		status: 'prod',
+		logo: { src: logo('fase-pro.svg'), alt: 'Logo do Fase' },
+		company: 'Produto · BNP Soluções',
 		stack: ['TypeScript'],
 		description: [
-			'O Fase Pro é o núcleo por trás dos principais sistemas de gestão de fomento cultural do país, usado por órgãos públicos e privados.',
-			'Ele cobre o ciclo inteiro de um edital — da inscrição de projetos à prestação de contas — incluindo contratação com assinatura manual ou digital e gestão de recursos.',
+			'O Fase é o núcleo por trás dos principais sistemas de gestão de fomento cultural do país, usado por órgãos públicos e privados.',
+			'Ele cobre o ciclo inteiro de um edital — da inscrição de projetos à prestação de contas — incluindo contratação com assinatura manual ou digital e gestão de recursos. Hoje evolui no Fase Pro.',
 		],
 		features: [
 			'Inscrição de projetos',
@@ -99,7 +137,7 @@ export const projects: Project[] = [
 				name: 'Sistema de editais da APAA',
 				url: 'https://editaisapaa.org.br/',
 				logo: logo('fase-pro.svg'),
-				alt: 'Logo do Fase Pro',
+				alt: 'Logo do Fase',
 			},
 		],
 		partners: [BNP],

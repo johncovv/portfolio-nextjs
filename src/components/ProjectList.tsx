@@ -42,7 +42,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 								<span className={styles.name}>{p.name}</span>
 								<span className={styles.summary}>{p.summary}</span>
 							</span>
-							<span className={`mono ${styles.stack}`}>{p.stack.join(' · ')}</span>
+							<span className={`mono ${styles.stack}`}>{p.stack?.join(' · ')}</span>
 							<span className={styles.status}>
 								<span className={styles.dot} data-status={p.status} />
 								{statusLabel[p.status]}

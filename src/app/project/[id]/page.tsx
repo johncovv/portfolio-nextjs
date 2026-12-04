@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: Props) {
 		url: `${site.url}/project/${project.id}`,
 		...(project.url && { sameAs: project.url }),
 		author: { '@type': 'Person', name: site.name, url: site.url },
-		keywords: project.stack.join(', '),
+		...(project.stack && { keywords: project.stack.join(', ') }),
 	};
 
 	return (
@@ -123,6 +123,19 @@ export default async function ProjectPage({ params }: Props) {
 				</section>
 			)}
 
+			{project.highlights && (
+				<section className={styles.section}>
+					<h2 className={styles.label}>Destaques</h2>
+					<ul className={styles.list}>
+						{project.highlights.map((h) => (
+							<li key={h} className={styles.step}>
+								{h}
+							</li>
+						))}
+					</ul>
+				</section>
+			)}
+
 			{project.usedBy && (
 				<section className={styles.section}>
 					<h2 className={styles.label}>Em uso por</h2>
@@ -162,16 +175,18 @@ export default async function ProjectPage({ params }: Props) {
 				</section>
 			)}
 
-			<section className={styles.section}>
-				<h2 className={styles.label}>Stack</h2>
-				<div className={styles.chips}>
-					{project.stack.map((s) => (
-						<span key={s} className={styles.chip}>
-							{s}
-						</span>
-					))}
-				</div>
-			</section>
+			{project.stack && (
+				<section className={styles.section}>
+					<h2 className={styles.label}>Stack</h2>
+					<div className={styles.chips}>
+						{project.stack.map((s) => (
+							<span key={s} className={styles.chip}>
+								{s}
+							</span>
+						))}
+					</div>
+				</section>
+			)}
 
 			{project.partners && (
 				<section className={styles.section}>

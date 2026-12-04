@@ -78,46 +78,33 @@ export default function Home() {
 							<Image src={featured.logo.src} alt={featured.logo.alt} width={48} height={48} />
 							<div>
 								<div className={styles.cardName}>{featured.name}</div>
-								<div className={styles.muted}>Plataforma de gestão de fomento cultural</div>
+								<div className={styles.muted}>{featured.summary}</div>
 							</div>
 						</div>
 						<Link href={`/project/${featured.id}`} className={styles.small}>
 							Ver estudo de caso ↗
 						</Link>
 					</div>
-					<p className={styles.cardText}>
-						O núcleo por trás dos principais sistemas de fomento cultural do país — das inscrições de projetos à
-						prestação de contas.
-					</p>
-					<div className={styles.chips}>
-						{[
-							'Inscrições',
-							'Análise de documentação',
-							'Avaliação',
-							'Ranking',
-							'Contratação e assinatura digital',
-							'Recursos',
-							'Prestação de contas',
-						].map((c) => (
-							<span key={c} className={styles.chip}>
-								{c}
-							</span>
-						))}
-					</div>
-					<div className={styles.usedBy}>
-						<div className={`mono ${styles.caption}`}>Em uso por</div>
-						<div className={styles.usedByList}>
-							{[
-								'Proac · Governo de SP',
-								'Lei Paulo Gustavo · Estado de SP',
-								'Lei Paulo Gustavo · Prefeitura de SP',
-								'Editais APAA',
-								'Porta de Entrada · Prefeitura de SP',
-							].map((c) => (
-								<span key={c}>{c}</span>
+					<p className={styles.cardText}>{featured.tagline}</p>
+					{featured.features && (
+						<div className={styles.chips}>
+							{featured.features.map((c) => (
+								<span key={c} className={styles.chip}>
+									{c}
+								</span>
 							))}
 						</div>
-					</div>
+					)}
+					{featured.role && (
+						<div className={styles.usedBy}>
+							<div className={`mono ${styles.caption}`}>Meu papel</div>
+							<div className={styles.usedByList}>
+								<span>
+									{featured.role} · {featured.company}
+								</span>
+							</div>
+						</div>
+					)}
 				</div>
 			</section>
 
