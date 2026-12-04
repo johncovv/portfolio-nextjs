@@ -5,10 +5,11 @@ import styles from './Splash.module.css';
  * Which intro to play:
  * - 'b': the wordmark's strokes rise into place one by one (accent strokes last),
  *   then the overlay slides up like a curtain.
- * - 'c': the wordmark's own J and C start side by side as the "JC" mark, then
- *   slide apart to their places while the other letters grow in between.
+ * - 'd': the wordmark is revealed left to right behind a soft edge, then (on
+ *   desktop) shrinks and flies to the header logo's spot as the backdrop fades,
+ *   so the intro ends exactly where the logo lives.
  */
-const VARIANT: 'b' | 'c' = 'c';
+const VARIANT: 'b' | 'd' = 'd';
 
 /**
  * Pure CSS, so it runs before hydration and never blocks the page; the theme
@@ -24,7 +25,7 @@ export function Splash() {
 					<path
 						key={p.d}
 						d={p.d}
-						className={`${p.accent ? styles.accent : styles.base} ${p.part === 'j' ? styles.partJ : p.part === 'c' ? styles.partC : styles.rest}`}
+						className={p.accent ? styles.accent : styles.base}
 						style={{ '--i': i } as React.CSSProperties}
 					/>
 				))}

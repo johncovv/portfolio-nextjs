@@ -73,73 +73,68 @@
 	}
 }
 
-/* Option C: the wordmark's J and C start together as the "JC" mark, centred and
-   larger, then slide apart to their places (J travels right to left, C barely
-   moves) while the other letters grow in around them.
-   Offsets are in the wordmark's viewBox units: J spans x 76-310 and C 991-1241,
-   so with a 30-unit gap the pair is centred when J moves +628 and C -23. */
+/* Option D: soft left-to-right reveal, then the logo flies to the header. The
+   end state matches the header wordmark: 22px tall (about 120px wide), at the
+   container's left padding, vertically centred in the 72px header. */
 
-.c {
-	animation: fade-out 0.45s ease-in 2s forwards;
+.d {
+	background: transparent;
 }
 
-.c .logo {
-	animation: settle-c 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.75s both;
+.d::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: var(--bg);
+	animation: fade-out 0.5s ease-in 1.25s forwards;
 }
 
-.c .partJ,
-.c .partC {
-	opacity: 0;
+.d .logo {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	width: min(64vw, 300px);
+	transform: translate(-50%, -50%);
+	mask-image: linear-gradient(to right, #000 40%, transparent 60%);
+	mask-size: 250% 100%;
+	mask-position: 100% 0;
 	animation:
-		appear 0.45s ease-out forwards,
-		spread 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.75s forwards;
+		reveal 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards,
+		to-header 0.65s cubic-bezier(0.65, 0, 0.35, 1) 1.15s forwards;
 }
 
-.c .partJ {
-	transform: translateX(628px);
-}
-
-.c .partC {
-	transform: translateX(-23px);
-}
-
-.c .rest {
-	opacity: 0;
-	transform-box: fill-box;
-	transform-origin: center;
-	animation: grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.95s + var(--i) * 45ms) forwards;
-}
-
-@keyframes appear {
+@keyframes reveal {
 	to {
-		opacity: 1;
+		mask-position: 0 0;
 	}
 }
 
-@keyframes spread {
+@keyframes to-header {
 	to {
-		opacity: 1;
-		transform: translateX(0);
+		top: 25px;
+		left: max(24px, calc((100vw - 960px) / 2 + 24px));
+		width: 120px;
+		transform: translate(0, 0);
+		mask-position: 0 0;
 	}
 }
 
-@keyframes grow {
-	from {
-		opacity: 0;
-		transform: scale(0.4);
-	}
+.d {
+	animation: gone 0s linear 1.85s forwards;
+}
+
+@keyframes gone {
 	to {
-		opacity: 1;
-		transform: scale(1);
+		visibility: hidden;
 	}
 }
 
-@keyframes settle-c {
-	from {
-		transform: scale(1.45);
-	}
-	to {
-		transform: scale(1);
+@media (max-width: 640px) {
+	/* No top header on mobile: the logo just fades with the backdrop. */
+	.d .logo {
+		animation:
+			reveal 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards,
+			fade-out 0.45s ease-in 1.25s forwards;
 	}
 }
 
