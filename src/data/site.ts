@@ -116,14 +116,20 @@ const stack: L<Array<{ group: string; items: string[] }>> = {
 		{ group: 'Front-end', items: ['React', 'Next.js', 'Angular'] },
 		{ group: 'Back-end', items: ['Node.js', '.NET', 'PostgreSQL', 'MongoDB'] },
 		{ group: 'IA', items: ['Claude Code', 'OpenAI', 'Microsoft Foundry', 'Agentes e automações'] },
-		{ group: 'Infra e ferramentas', items: ['Azure', 'AWS', 'DigitalOcean', 'Servidores VPS', 'Git · GitHub'] },
+		{
+			group: 'Infra e ferramentas',
+			items: ['Azure', 'AWS', 'DigitalOcean', 'Servidores VPS', 'Git · GitHub', 'Azure DevOps'],
+		},
 	],
 	en: [
 		{ group: 'Languages', items: ['TypeScript', 'Python', 'C#'] },
 		{ group: 'Front-end', items: ['React', 'Next.js', 'Angular'] },
 		{ group: 'Back-end', items: ['Node.js', '.NET', 'PostgreSQL', 'MongoDB'] },
 		{ group: 'AI', items: ['Claude Code', 'OpenAI', 'Microsoft Foundry', 'Agents and automation'] },
-		{ group: 'Infra and tools', items: ['Azure', 'AWS', 'DigitalOcean', 'VPS servers', 'Git · GitHub'] },
+		{
+			group: 'Infra and tools',
+			items: ['Azure', 'AWS', 'DigitalOcean', 'VPS servers', 'Git · GitHub', 'Azure DevOps'],
+		},
 	],
 };
 
