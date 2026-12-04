@@ -43,8 +43,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	};
 }
 
-/** Taller than the frame's ratio, so the bottom is cropped and faded. */
-const isTall = (img: StaticImageData, ratio: number) => img.height / img.width > 1 / ratio + 0.01;
+/**
+ * Normal screenshots (up to 4:3) show whole at their own ratio; only long,
+ * scrolling captures are cropped to 16:9 with a fade at the bottom.
+ */
+const isLong = (img: StaticImageData) => img.height / img.width > 0.75;
 
 const hostOf = (url: string) => new URL(url).host.replace(/^www\./, '');
 
@@ -130,7 +133,8 @@ export default async function ProjectPage({ params }: Props) {
 				<a
 					href={cover.src.src}
 					data-gallery-index={0}
-					data-tall={isTall(cover.src, 16 / 9) || undefined}
+					data-tall={isLong(cover.src) || undefined}
+					style={isLong(cover.src) ? undefined : { aspectRatio: `${cover.src.width} / ${cover.src.height}` }}
 					className={styles.cover}
 				>
 					<ProgressiveImage

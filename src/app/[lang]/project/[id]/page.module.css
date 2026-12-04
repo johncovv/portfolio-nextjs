@@ -122,9 +122,15 @@
 	content: '';
 	position: absolute;
 	inset: auto 0 0;
-	height: 40%;
+	height: 28%;
 	z-index: 1;
-	background: linear-gradient(to bottom, transparent, var(--surface) 92%);
+	background: linear-gradient(
+		to bottom,
+		transparent,
+		color-mix(in srgb, var(--bg) 35%, transparent) 40%,
+		color-mix(in srgb, var(--bg) 80%, transparent) 75%,
+		var(--bg)
+	);
 	pointer-events: none;
 }
 
