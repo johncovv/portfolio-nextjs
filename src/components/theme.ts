@@ -2,8 +2,13 @@ export type Theme = 'dark' | 'light';
 
 export const THEME_KEY = 'johncovv@theme';
 
-/** Runs before paint so the saved theme never flashes. */
-export const themeScript = `(function(){try{var t=localStorage.getItem('${THEME_KEY}');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})()`;
+export const INTRO_KEY = 'johncovv@intro';
+
+/**
+ * Runs before paint: applies the saved theme so it never flashes, and turns the
+ * intro animation off after the first page of a session.
+ */
+export const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('${THEME_KEY}');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.dataset.theme=t}catch(e){d.dataset.theme='dark'}try{if(sessionStorage.getItem('${INTRO_KEY}')){d.dataset.intro='off'}else{sessionStorage.setItem('${INTRO_KEY}','1')}}catch(e){d.dataset.intro='off'}})()`;
 
 export function toggleTheme(): Theme {
 	const root = document.documentElement;

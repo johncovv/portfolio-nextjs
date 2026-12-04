@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { MobileNav } from '@/components/MobileNav';
+import { Splash } from '@/components/Splash';
 import { themeScript } from '@/components/theme';
 import { site } from '@/data/site';
 import { htmlLang, isLocale, locales, ogLocale } from '@/i18n/config';
@@ -80,6 +81,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
 				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
 			</head>
 			<body>
+				<Splash />
 				<span id="top" />
 				<Header lang={lang} t={t} />
 				<main>{children}</main>
