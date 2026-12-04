@@ -9,6 +9,14 @@ export const introVariants = {
 	g: 'G · Corte ao meio',
 	h: 'H · Cascata',
 	i: 'I · Brilho e íris',
+	i2: 'I2 · Brilho com fade',
+	i3: 'I3 · Brilho com cortina',
+	i4: 'I4 · Brilho e logo se afastando',
+	j: 'J · Zoom de dentro',
+	k: 'K · Persiana',
+	l: 'L · Onda',
+	m: 'M · Convergência',
+	n: 'N · Giro do JC',
 } as const;
 
 export type IntroVariant = keyof typeof introVariants;
@@ -26,7 +34,7 @@ function Wordmark({ className, outline }: { className?: string; outline?: boolea
 					key={p.d}
 					d={p.d}
 					className={outline ? styles.outline : p.accent ? styles.accent : styles.base}
-					style={{ '--i': i } as React.CSSProperties}
+					style={{ '--i': i, '--dx': `${(parseFloat(p.d.slice(1)) - 961) * 0.9}px` } as React.CSSProperties}
 				/>
 			))}
 		</svg>
@@ -41,7 +49,15 @@ function Wordmark({ className, outline }: { className?: string; outline?: boolea
 export function Splash({ variant = SITE_INTRO, force }: { variant?: IntroVariant; force?: boolean }) {
 	return (
 		<div className={`${styles.splash} ${styles[variant]} ${force ? styles.forced : ''}`} aria-hidden="true">
-			{variant === 'e' && (
+			{variant === 'k' && (
+				<div className={styles.bars}>
+					{[0, 1, 2, 3, 4].map((b) => (
+						<span key={b} style={{ '--b': b } as React.CSSProperties} />
+					))}
+				</div>
+			)}
+
+			{(variant === 'e' || variant === 'n') && (
 				<svg viewBox={markViewBox} className={styles.mark}>
 					{markPaths.map((p) => (
 						<path
@@ -60,14 +76,14 @@ export function Splash({ variant = SITE_INTRO, force }: { variant?: IntroVariant
 				</div>
 			)}
 
-			{variant === 'i' && (
+			{variant.startsWith('i') && (
 				<div className={styles.layers}>
 					<Wordmark className={styles.dim} />
 					<Wordmark className={styles.shine} />
 				</div>
 			)}
 
-			{(variant === 'b' || variant === 'g' || variant === 'h') && <Wordmark />}
+			{['b', 'g', 'h', 'j', 'k', 'l', 'm'].includes(variant) && <Wordmark />}
 		</div>
 	);
 }
