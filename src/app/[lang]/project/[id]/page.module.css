@@ -74,7 +74,6 @@
 	display: block;
 	overflow: hidden;
 	border-radius: 12px;
-	border: 1px solid var(--border);
 	background: var(--surface);
 }
 
@@ -100,12 +99,32 @@
 	object-position: top;
 }
 
+/* The border is drawn above the image and fade, so neither bleeds past the
+   rounded corners. */
+.cover::before,
+.figure a::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	border: 1px solid var(--border);
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+.cover,
+.figure a {
+	isolation: isolate;
+	clip-path: inset(0 round 12px);
+}
+
 .cover[data-tall]::after {
 	content: '';
 	position: absolute;
 	inset: auto 0 0;
 	height: 40%;
-	background: linear-gradient(to bottom, transparent, var(--surface));
+	z-index: 1;
+	background: linear-gradient(to bottom, transparent, var(--surface) 92%);
 	pointer-events: none;
 }
 
@@ -194,7 +213,6 @@
 	display: block;
 	overflow: hidden;
 	border-radius: 12px;
-	border: 1px solid var(--border);
 	background: var(--surface);
 }
 
