@@ -1,0 +1,38 @@
+.button {
+	width: 44px;
+	height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: transparent;
+	color: var(--text);
+}
+
+.moon {
+	display: none;
+}
+
+:global([data-theme='light']) .sun {
+	display: none;
+}
+
+:global([data-theme='light']) .moon {
+	display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/* The icon turns in when the theme changes. */
+	.sun,
+	.moon {
+		animation: turn-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+}
+
+@keyframes turn-in {
+	from {
+		opacity: 0;
+		transform: rotate(-90deg) scale(0.6);
+	}
+}

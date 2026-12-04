@@ -1,0 +1,84 @@
+.splash {
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--bg);
+	pointer-events: none;
+	animation: lift 0.7s cubic-bezier(0.7, 0, 0.2, 1) 1.45s forwards;
+}
+
+.layers {
+	display: grid;
+	animation: away 0.45s ease-in 1.4s forwards;
+}
+
+.layers > * {
+	grid-area: 1 / 1;
+}
+
+.logo {
+	width: min(80vw, 440px);
+	height: auto;
+	overflow: visible;
+}
+
+.base {
+	fill: var(--text);
+}
+
+.accent {
+	fill: var(--logo-accent);
+}
+
+/* A faint copy appears first... */
+.dim {
+	opacity: 0;
+	animation: dim 0.35s ease-out forwards;
+}
+
+/* ...then the full-colour copy is revealed by a soft glow moving left to right. */
+.shine {
+	mask-image: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.2) 50%, transparent 60%);
+	mask-size: 300% 100%;
+	mask-position: 100% 0;
+	animation: sweep 1s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+}
+
+@keyframes dim {
+	to {
+		opacity: 0.18;
+	}
+}
+
+@keyframes sweep {
+	to {
+		mask-position: 0 0;
+	}
+}
+
+@keyframes away {
+	to {
+		opacity: 0;
+		transform: translateY(-24px);
+	}
+}
+
+@keyframes lift {
+	to {
+		transform: translateY(-100%);
+		visibility: hidden;
+	}
+}
+
+:global(html[data-intro='off']) .splash {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.splash {
+		display: none;
+	}
+}

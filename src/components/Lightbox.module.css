@@ -1,0 +1,173 @@
+.dialog {
+	width: 100vw;
+	max-width: none;
+	height: 100dvh;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: #ededed;
+	overflow: hidden;
+}
+
+.dialog[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+.dialog::backdrop {
+	background: rgb(0 0 0 / 0.88);
+}
+
+.top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 16px;
+}
+
+.counter {
+	font-size: 13px;
+	color: #a1a1a1;
+	font-variant-numeric: tabular-nums;
+}
+
+.viewport {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	width: min(1100px, calc(100% - 144px));
+	margin: 0 auto;
+}
+
+/* Long screenshots scroll inside this area, like the original gallery. */
+.scroller {
+	height: 100%;
+	overflow-y: auto;
+	/* The slide-in briefly pushes the image sideways; never show a scrollbar for it. */
+	overflow-x: hidden;
+	overscroll-behavior: contain;
+	display: flex;
+	flex-direction: column;
+	border-radius: 8px;
+}
+
+.frame {
+	position: relative;
+	flex-shrink: 0;
+	width: 100%;
+	margin: auto 0;
+	overflow: hidden;
+	border-radius: 8px;
+	background: #111;
+}
+
+.hidden {
+	display: none;
+}
+
+.caption {
+	margin: 0;
+	padding: 12px 16px 20px;
+	font-size: 14px;
+	color: #c7c7c7;
+	text-align: center;
+}
+
+.button {
+	width: 44px;
+	height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid #2e2e2e;
+	border-radius: 999px;
+	background: rgb(17 17 17 / 0.8);
+	color: #ededed;
+}
+
+.button:hover {
+	border-color: #a1a1a1;
+}
+
+.prev,
+.next {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.prev {
+	left: 16px;
+}
+
+.next {
+	right: 16px;
+}
+
+@media (max-width: 640px) {
+	.viewport {
+		width: calc(100% - 16px);
+	}
+
+	.caption {
+		padding-bottom: 84px;
+	}
+
+	.prev,
+	.next {
+		top: auto;
+		bottom: 24px;
+		transform: none;
+	}
+
+	.prev {
+		left: calc(50% - 52px);
+	}
+
+	.next {
+		right: calc(50% - 52px);
+	}
+}
+
+/* Shown while the image continues below: a fade with a down chevron. */
+.more {
+	position: absolute;
+	inset: auto 0 0;
+	height: 96px;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	padding-bottom: 12px;
+	border: 0;
+	border-radius: 0 0 8px 8px;
+	background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.75));
+	color: #ededed;
+}
+
+.more svg {
+	animation: nudge 1.6s ease-in-out infinite;
+}
+
+@keyframes nudge {
+	50% {
+		transform: translateY(4px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.more svg {
+		animation: none;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.dialog[open] {
+		animation: fade-in 0.2s ease-out;
+	}
+
+	.dialog[open]::backdrop {
+		animation: fade-in 0.2s ease-out;
+	}
+}

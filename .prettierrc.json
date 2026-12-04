@@ -1,10 +1,8 @@
 {
-	"bracketSpacing": true,
-	"arrowParens": "always",
+	"useTabs": true,
 	"singleQuote": true,
-	"endOfLine": "auto",
-	"jsxBracketSameLine": false,
 	"trailingComma": "all",
 	"semi": true,
-	"printWidth": 120
+	"printWidth": 120,
+	"endOfLine": "auto"
 }

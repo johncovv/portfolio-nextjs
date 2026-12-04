@@ -1,0 +1,91 @@
+.footer {
+	border-top: 1px solid var(--border);
+	font-size: 14px;
+}
+
+.grid {
+	padding-top: 56px;
+	padding-bottom: 40px;
+	display: grid;
+	grid-template-columns: 1.6fr 1fr 1fr 1fr;
+	gap: 32px;
+}
+
+.logo {
+	display: inline-flex;
+}
+
+.tagline {
+	margin: 16px 0 0;
+	line-height: 1.7;
+	color: var(--muted);
+}
+
+.email {
+	display: inline-block;
+	margin-top: 12px;
+	color: var(--text);
+	overflow-wrap: anywhere;
+}
+
+.heading {
+	margin: 0 0 14px;
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--subtle);
+}
+
+.column ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.column a {
+	color: var(--muted);
+}
+
+.column a:hover {
+	color: var(--text);
+}
+
+.bottom {
+	padding-top: 20px;
+	padding-bottom: 32px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: space-between;
+	border-top: 1px solid var(--border);
+	font-size: 13px;
+	color: var(--subtle);
+}
+
+.bottom a:hover {
+	color: var(--text);
+}
+
+@media (max-width: 860px) {
+	.grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.brand {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 640px) {
+	.grid {
+		padding-top: 40px;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 28px 16px;
+	}
+
+	.bottom {
+		padding-bottom: 24px;
+	}
+}
