@@ -23,8 +23,12 @@ const jsonLd = {
 		addressRegion: 'SP',
 		addressCountry: 'BR',
 	},
-	worksFor: { '@type': 'Organization', name: 'BNP Soluções', url: 'https://www.bnpsolucoes.com.br/' },
+	worksFor: { '@type': 'Organization', name: 'BNP Soluções em TI', url: 'https://www.bnpsolucoes.com.br/' },
 	knowsAbout: [
+		'PostgreSQL',
+		'MongoDB',
+		'Azure',
+		'AWS',
 		'TypeScript',
 		'Python',
 		'C#',

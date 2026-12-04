@@ -42,7 +42,7 @@ export const statusLabel: Record<ProjectStatus, string> = {
 	off: 'Fora do ar',
 };
 
-const BNP = { name: 'BNP Soluções', url: 'https://www.bnpsolucoes.com.br/' };
+const BNP = { name: 'BNP Soluções em TI', url: 'https://www.bnpsolucoes.com.br/' };
 const logo = (file: string) => `/assets/logos/${file}`;
 
 export const projects: Project[] = [
@@ -57,7 +57,7 @@ export const projects: Project[] = [
 		featured: true,
 		logo: { src: logo('fase-pro.svg'), alt: 'Logo do Fase Pro' },
 		url: 'https://fase.pro/',
-		company: 'Produto · BNP Soluções',
+		company: 'Produto · BNP Soluções em TI',
 		role: 'Desenvolvedor principal',
 		description: [
 			'O Fase Pro é a nova geração do Fase, pensada para órgãos públicos — principalmente prefeituras — gerirem editais de fomento do começo ao fim em um só lugar, sem planilhas e com cada etapa registrada.',
@@ -93,7 +93,7 @@ export const projects: Project[] = [
 		category: 'produto',
 		status: 'prod',
 		logo: { alt: 'Fase' },
-		company: 'Produto · BNP Soluções',
+		company: 'Produto · BNP Soluções em TI',
 		stack: ['TypeScript'],
 		description: [
 			'O Fase é o núcleo por trás dos principais sistemas de gestão de fomento cultural do país, usado por órgãos públicos e privados.',
@@ -150,7 +150,7 @@ export const projects: Project[] = [
 		status: 'prod',
 		logo: { src: logo('viva-sp.svg'), alt: 'Logo Agenda Viva SP', darkTile: true },
 		url: 'https://agendavivasp.com.br',
-		company: 'BNP Soluções',
+		company: 'BNP Soluções em TI',
 		stack: ['TypeScript', 'Next.js', 'Ant Design'],
 		description: [
 			'O Agenda Viva SP é um sistema financiado pela Secretaria de Cultura do Governo de São Paulo, projetado para reunir um extenso calendário de eventos — culturais, esportivos e outros — em todo o estado.',
@@ -167,7 +167,7 @@ export const projects: Project[] = [
 		status: 'prod',
 		logo: { src: logo('gov-sp.png'), alt: 'Brasão do Governo de SP' },
 		url: 'https://sistemaproac.sp.gov.br',
-		company: 'BNP Soluções',
+		company: 'BNP Soluções em TI',
 		stack: ['TypeScript', 'Node.js', 'Angular', 'Ng Ant Design'],
 		description: [
 			'Projeto financiado pela Secretaria de Cultura do Governo do Estado de São Paulo.',
@@ -200,7 +200,7 @@ export const projects: Project[] = [
 		status: 'prod',
 		logo: { src: logo('lpg.png'), alt: 'Logo Lei Paulo Gustavo' },
 		url: 'https://leipaulogustavo.sp.gov.br',
-		company: 'BNP Soluções',
+		company: 'BNP Soluções em TI',
 		stack: ['TypeScript', 'Node.js', 'Angular', 'Ng Ant Design'],
 		description: [
 			'Projeto criado para a Secretaria de Cultura e Economia Criativa do Estado de São Paulo.',
@@ -217,7 +217,7 @@ export const projects: Project[] = [
 		status: 'prod',
 		logo: { src: logo('lpg-smc.png'), alt: 'Logo Lei Paulo Gustavo SMC' },
 		url: 'https://leipaulogustavo.prefeitura.sp.gov.br',
-		company: 'BNP Soluções',
+		company: 'BNP Soluções em TI',
 		stack: ['TypeScript', 'Node.js', 'Angular', 'Ng Ant Design'],
 		description: [
 			'Projeto criado para a Secretaria Municipal de Cultura de São Paulo.',
@@ -233,7 +233,7 @@ export const projects: Project[] = [
 		category: 'pref',
 		status: 'prod',
 		logo: { src: logo('prefeitura-sp.png'), alt: 'Brasão da cidade de São Paulo' },
-		company: 'BNP Soluções',
+		company: 'BNP Soluções em TI',
 		stack: ['TypeScript', 'Next.js'],
 		description: ['Sistema criado para a gestão de contratos da Secretaria Municipal de Cultura de São Paulo.'],
 		partners: [

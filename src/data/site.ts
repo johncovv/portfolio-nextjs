@@ -2,7 +2,7 @@ export const site = {
 	url: 'https://johncovv.dev',
 	name: 'Jonathas Oliveira',
 	alias: 'johncovv',
-	role: 'Tech Lead · Full Stack Sênior',
+	role: 'Tech Lead · Full Stack',
 	location: 'São Bernardo do Campo, SP',
 	email: 'contact@johncovv.dev',
 	description:
@@ -59,13 +59,13 @@ export const aiPractices = {
 			text: 'Agentes e integrações em Python e C#/.NET que tiram trabalho manual de processos de negócio.',
 		},
 	],
-	tools: 'Claude Code',
+	tools: 'Claude Code, OpenAI, Microsoft Foundry',
 };
 
 export const stack = [
 	{ group: 'Linguagens', items: ['TypeScript', 'Python', 'C#', 'JavaScript'] },
 	{ group: 'Front-end', items: ['React', 'Next.js', 'Angular'] },
-	{ group: 'Back-end', items: ['Node.js', '.NET'] },
-	{ group: 'IA', items: ['Desenvolvimento assistido', 'Agentes e automações'] },
-	{ group: 'Ferramentas', items: ['Git · GitHub'] },
+	{ group: 'Back-end', items: ['Node.js', '.NET', 'PostgreSQL', 'MongoDB'] },
+	{ group: 'IA', items: ['Claude Code', 'OpenAI', 'Microsoft Foundry', 'Agentes e automações'] },
+	{ group: 'Infra e ferramentas', items: ['Azure', 'AWS', 'DigitalOcean', 'Servidores VPS', 'Git · GitHub'] },
 ];
