@@ -33,28 +33,31 @@
 	font-variant-numeric: tabular-nums;
 }
 
-.figure {
+/* Long screenshots scroll inside this area, like the original gallery. */
+.scroller {
 	flex: 1;
 	min-height: 0;
-	margin: 0;
-	padding: 0 72px 24px;
+	width: min(1100px, calc(100% - 144px));
+	margin: 0 auto;
+	overflow-y: auto;
+	overscroll-behavior: contain;
 	display: flex;
 	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 14px;
-}
-
-.image {
-	max-width: 100%;
-	max-height: calc(100% - 40px);
-	width: auto;
-	height: auto;
-	object-fit: contain;
 	border-radius: 8px;
 }
 
+.image {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: auto 0;
+	border-radius: 8px;
+	background: #111;
+}
+
 .caption {
+	margin: 0;
+	padding: 12px 16px 20px;
 	font-size: 14px;
 	color: #c7c7c7;
 	text-align: center;
@@ -92,8 +95,12 @@
 }
 
 @media (max-width: 640px) {
-	.figure {
-		padding: 0 8px 88px;
+	.scroller {
+		width: calc(100% - 16px);
+	}
+
+	.caption {
+		padding-bottom: 84px;
 	}
 
 	.prev,

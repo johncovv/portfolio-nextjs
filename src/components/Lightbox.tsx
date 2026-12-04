@@ -17,11 +17,16 @@ type Labels = { close: string; previous: string; next: string };
 export function Lightbox({ images, name, labels }: { images: Shot[]; name: string; labels: Labels }) {
 	const dialog = useRef<HTMLDialogElement>(null);
 	const touchX = useRef<number | null>(null);
+	const scroller = useRef<HTMLDivElement>(null);
 	const [index, setIndex] = useState(0);
 
+	const show = useCallback((i: number) => {
+		setIndex(i);
+		scroller.current?.scrollTo({ top: 0 });
+	}, []);
 	const go = useCallback(
-		(step: number) => setIndex((i) => (i + step + images.length) % images.length),
-		[images.length],
+		(step: number) => show((index + step + images.length) % images.length),
+		[index, images.length, show],
 	);
 
 	useEffect(() => {
@@ -30,12 +35,12 @@ export function Lightbox({ images, name, labels }: { images: Shot[]; name: strin
 			const link = (e.target as Element).closest<HTMLAnchorElement>('a[data-gallery-index]');
 			if (!link) return;
 			e.preventDefault();
-			setIndex(Number(link.dataset.galleryIndex));
+			show(Number(link.dataset.galleryIndex));
 			dialog.current?.showModal();
 		};
 		document.addEventListener('click', onClick);
 		return () => document.removeEventListener('click', onClick);
-	}, []);
+	}, [show]);
 
 	const onKeyDown = (e: React.KeyboardEvent) => {
 		if (e.key === 'ArrowRight') go(1);
@@ -72,19 +77,22 @@ export function Lightbox({ images, name, labels }: { images: Shot[]; name: strin
 				</button>
 			</div>
 
-			<figure className={styles.figure} onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}>
+			<div
+				ref={scroller}
+				className={styles.scroller}
+				onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
+			>
 				{shot && (
 					<Image
 						key={shot.src.src}
 						src={shot.src}
 						alt={`${name}: ${shot.title}`}
-						sizes="100vw"
-						placeholder="blur"
+						sizes="(max-width: 1100px) 100vw, 1100px"
 						className={styles.image}
 					/>
 				)}
-				<figcaption className={styles.caption}>{shot?.title}</figcaption>
-			</figure>
+			</div>
+			<p className={styles.caption}>{shot?.title}</p>
 
 			{many && (
 				<>
