@@ -4,58 +4,96 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { ProjectLogo } from '@/components/ProjectLogo';
-import { getProject, nextProject, projects, statusLabel } from '@/data/projects';
+import { getProject, nextProject, projectIds } from '@/data/projects';
 import { site } from '@/data/site';
+import { htmlLang, locales, ogLocale, type Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/ui';
+import { absolute, alternates, jsonLd } from '@/lib/seo';
 import styles from './page.module.css';
 
-type Props = { params: Promise<{ id: string }> };
+type Props = PageProps<'/[lang]/project/[id]'>;
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-	return projects.map((p) => ({ id: p.id }));
+	return projectIds.map((id) => ({ id }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-	const project = getProject((await params).id);
+	const { lang, id } = (await params) as { lang: Locale; id: string };
+	const project = getProject(id, lang);
 	if (!project) return {};
+	const title = `${project.name} · ${site.name}`;
 	return {
 		title: project.name,
 		description: project.tagline,
-		alternates: { canonical: `/project/${project.id}` },
-		openGraph: { title: `${project.name} · ${site.name}`, description: project.tagline, url: `/project/${project.id}` },
+		alternates: alternates(lang, `/project/${id}`),
+		openGraph: {
+			type: 'article',
+			locale: ogLocale[lang],
+			alternateLocale: locales.filter((l) => l !== lang).map((l) => ogLocale[l]),
+			title,
+			description: project.tagline,
+			url: `/${lang}/project/${id}`,
+			siteName: site.name,
+		},
+		twitter: { card: 'summary_large_image', title, description: project.tagline },
 	};
 }
 
 const hostOf = (url: string) => new URL(url).host.replace(/^www\./, '');
 
 export default async function ProjectPage({ params }: Props) {
-	const project = getProject((await params).id);
+	const { lang, id } = (await params) as { lang: Locale; id: string };
+	const project = getProject(id, lang);
 	if (!project) notFound();
+	const t = getDictionary(lang).project;
+	const status = getDictionary(lang).status;
 
-	const next = nextProject(project.id);
+	const next = nextProject(project.id, lang);
 	const [cover, ...shots] = project.images ?? [];
 
-	const jsonLd = {
+	const pageUrl = absolute(`/${lang}/project/${project.id}`);
+	const structured = {
 		'@context': 'https://schema.org',
-		'@type': 'CreativeWork',
-		name: project.name,
-		description: project.tagline,
-		url: `${site.url}/project/${project.id}`,
-		...(project.url && { sameAs: project.url }),
-		author: { '@type': 'Person', name: site.name, url: site.url },
-		...(project.stack && { keywords: project.stack.join(', ') }),
+		'@graph': [
+			{
+				'@type': 'CreativeWork',
+				'@id': `${pageUrl}#work`,
+				name: project.name,
+				headline: project.name,
+				description: project.tagline,
+				abstract: project.description.join(' '),
+				url: pageUrl,
+				inLanguage: htmlLang[lang],
+				image: absolute(`/${lang}/project/${project.id}/opengraph-image`),
+				...(project.url && { sameAs: project.url }),
+				...(project.stack && { keywords: project.stack.join(', ') }),
+				creator: { '@id': absolute('/#person') },
+				author: { '@type': 'Person', '@id': absolute('/#person'), name: site.name, url: site.url },
+			},
+			{
+				'@type': 'BreadcrumbList',
+				itemListElement: [
+					{ '@type': 'ListItem', position: 1, name: site.name, item: absolute(`/${lang}`) },
+					{
+						'@type': 'ListItem',
+						position: 2,
+						name: getDictionary(lang).nav.projects,
+						item: absolute(`/${lang}#projects`),
+					},
+					{ '@type': 'ListItem', position: 3, name: project.name, item: pageUrl },
+				],
+			},
+		],
 	};
 
 	return (
 		<article className={`container ${styles.article}`}>
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-			/>
+			<script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structured)} />
 
-			<Link href="/#projetos" className={styles.back}>
-				← Projetos
+			<Link href={`/${lang}#projects`} className={styles.back}>
+				{t.back}
 			</Link>
 
 			<div className={styles.title}>
@@ -67,7 +105,7 @@ export default async function ProjectPage({ params }: Props) {
 			<div className={styles.meta}>
 				<span className={styles.status}>
 					<span className={styles.dot} data-status={project.status} />
-					{statusLabel[project.status]}
+					{status[project.status]}
 				</span>
 				{project.company && <span>{project.company}</span>}
 				{project.role && <span>{project.role}</span>}
@@ -81,22 +119,16 @@ export default async function ProjectPage({ params }: Props) {
 						GitHub ↗
 					</a>
 				)}
-				{project.design && (
-					<a href={project.design.url} target="_blank" rel="noopener" className={styles.external}>
-						{project.design.type} ↗
-					</a>
-				)}
 			</div>
 
 			{cover && (
-				<a href={cover.url} target="_blank" rel="noopener" className={styles.cover}>
+				<a href={cover.src.src} target="_blank" rel="noopener" className={styles.cover}>
 					<Image
-						src={cover.url}
+						src={cover.src}
 						alt={`${project.name} — ${cover.title}`}
-						width={1600}
-						height={900}
 						sizes="(max-width: 960px) 100vw, 912px"
-						priority
+						placeholder="blur"
+						preload
 					/>
 				</a>
 			)}
@@ -111,7 +143,7 @@ export default async function ProjectPage({ params }: Props) {
 
 			{project.features && (
 				<section className={styles.section}>
-					<h2 className={styles.label}>O que ele cobre</h2>
+					<h2 className={styles.label}>{t.covers}</h2>
 					<ol className={styles.list}>
 						{project.features.map((f, i) => (
 							<li key={f} className={styles.step}>
@@ -125,7 +157,7 @@ export default async function ProjectPage({ params }: Props) {
 
 			{project.highlights && (
 				<section className={styles.section}>
-					<h2 className={styles.label}>Destaques</h2>
+					<h2 className={styles.label}>{t.highlights}</h2>
 					<ul className={styles.list}>
 						{project.highlights.map((h) => (
 							<li key={h} className={styles.step}>
@@ -138,7 +170,7 @@ export default async function ProjectPage({ params }: Props) {
 
 			{project.usedBy && (
 				<section className={styles.section}>
-					<h2 className={styles.label}>Em uso por</h2>
+					<h2 className={styles.label}>{t.usedBy}</h2>
 					<ul className={styles.list}>
 						{project.usedBy.map((c) => (
 							<li key={c.name}>
@@ -155,17 +187,16 @@ export default async function ProjectPage({ params }: Props) {
 
 			{shots.length > 0 && (
 				<section className={styles.section}>
-					<h2 className={styles.label}>Telas</h2>
+					<h2 className={styles.label}>{t.screens}</h2>
 					<div className={styles.gallery}>
 						{shots.map((g) => (
-							<figure key={g.url} className={styles.figure}>
-								<a href={g.url} target="_blank" rel="noopener">
+							<figure key={g.src.src} className={styles.figure}>
+								<a href={g.src.src} target="_blank" rel="noopener">
 									<Image
-										src={g.url}
+										src={g.src}
 										alt={`${project.name} — ${g.title}`}
-										width={1200}
-										height={750}
 										sizes="(max-width: 640px) 100vw, 448px"
+										placeholder="blur"
 									/>
 								</a>
 								<figcaption>{g.title}</figcaption>
@@ -177,7 +208,7 @@ export default async function ProjectPage({ params }: Props) {
 
 			{project.stack && (
 				<section className={styles.section}>
-					<h2 className={styles.label}>Stack</h2>
+					<h2 className={styles.label}>{t.stack}</h2>
 					<div className={styles.chips}>
 						{project.stack.map((s) => (
 							<span key={s} className={styles.chip}>
@@ -190,7 +221,7 @@ export default async function ProjectPage({ params }: Props) {
 
 			{project.partners && (
 				<section className={styles.section}>
-					<h2 className={styles.label}>Parceiros</h2>
+					<h2 className={styles.label}>{t.partners}</h2>
 					<ul className={styles.list}>
 						{project.partners.map((p) => (
 							<li key={p.name} className={styles.partner}>
@@ -205,8 +236,8 @@ export default async function ProjectPage({ params }: Props) {
 			)}
 
 			{next.id !== project.id && (
-				<Link href={`/project/${next.id}`} className={styles.next}>
-					<span className={styles.nextLabel}>Próximo projeto</span>
+				<Link href={`/${lang}/project/${next.id}`} className={styles.next}>
+					<span className={styles.nextLabel}>{t.next}</span>
 					<span className={styles.spacer} />
 					<ProjectLogo logo={next.logo} name={next.name} />
 					<span className={styles.nextName}>{next.name} →</span>

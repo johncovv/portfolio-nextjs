@@ -2,12 +2,20 @@
 
 import { useState } from 'react';
 
+import { decodeEmail } from './email';
 import { CopyIcon } from './icons';
 
-export function CopyEmailButton({ email, className }: { email: string; className?: string }) {
+export function CopyEmailButton({
+	labels,
+	className,
+}: {
+	labels: { copy: string; copied: string };
+	className?: string;
+}) {
 	const [copied, setCopied] = useState(false);
 
 	async function copy() {
+		const email = decodeEmail();
 		try {
 			await navigator.clipboard.writeText(email);
 			setCopied(true);
@@ -20,7 +28,7 @@ export function CopyEmailButton({ email, className }: { email: string; className
 	return (
 		<button type="button" className={className} onClick={copy}>
 			<CopyIcon size={16} />
-			<span aria-live="polite">{copied ? 'Copiado!' : 'Copiar e-mail'}</span>
+			<span aria-live="polite">{copied ? labels.copied : labels.copy}</span>
 		</button>
 	);
 }

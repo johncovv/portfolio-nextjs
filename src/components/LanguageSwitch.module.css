@@ -1,0 +1,36 @@
+.group {
+	display: flex;
+	padding: 2px;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	font-size: 12px;
+}
+
+.option {
+	padding: 6px 10px;
+	border-radius: 6px;
+	color: var(--muted);
+}
+
+.option:hover {
+	text-decoration: none;
+	color: var(--text);
+}
+
+.option[aria-current='true'] {
+	background: var(--chip);
+	color: var(--text);
+}
+
+.block {
+	flex: 1;
+	font-size: 14px;
+}
+
+.block .option {
+	flex: 1;
+	height: 40px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}

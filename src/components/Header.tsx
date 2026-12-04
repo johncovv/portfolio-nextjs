@@ -1,32 +1,36 @@
 import Link from 'next/link';
 
+import type { Locale } from '@/i18n/config';
+import type { Dictionary } from '@/i18n/ui';
+import { LanguageSwitch } from './LanguageSwitch';
 import { Logo } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
 import styles from './Header.module.css';
 
-export const sections = [
-	{ id: 'projetos', label: 'Projetos' },
-	{ id: 'experiencia', label: 'Experiência' },
-	{ id: 'stack', label: 'Stack' },
-	{ id: 'contato', label: 'Contato' },
-];
+export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
+	const sections = [
+		{ id: 'projects', label: t.nav.projects },
+		{ id: 'experience', label: t.nav.experience },
+		{ id: 'stack', label: t.nav.stack },
+		{ id: 'contact', label: t.nav.contact },
+	];
 
-export function Header() {
 	return (
 		<header className={styles.header}>
 			<div className={`container ${styles.inner}`}>
-				<Link href="/" aria-label="Início" className={styles.logo}>
+				<Link href={`/${lang}`} aria-label={t.nav.home} className={styles.logo}>
 					<Logo />
 				</Link>
 				<div className={styles.actions}>
-					<nav aria-label="Seções" className={styles.nav}>
+					<nav aria-label={t.nav.sections} className={styles.nav}>
 						{sections.map((s) => (
-							<Link key={s.id} href={`/#${s.id}`}>
+							<Link key={s.id} href={`/${lang}#${s.id}`}>
 								{s.label}
 							</Link>
 						))}
 					</nav>
-					<ThemeToggle />
+					<LanguageSwitch lang={lang} label={t.nav.language} />
+					<ThemeToggle label={t.theme.toggle} />
 				</div>
 			</div>
 		</header>

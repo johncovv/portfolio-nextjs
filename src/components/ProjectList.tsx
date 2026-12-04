@@ -3,11 +3,15 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
-import { categories, statusLabel, type Project, type ProjectCategory } from '@/data/projects';
+import { categoryKeys, type Project, type ProjectCategory } from '@/data/projects';
+import type { Locale } from '@/i18n/config';
+import type { Dictionary } from '@/i18n/ui';
 import { ProjectLogo } from './ProjectLogo';
 import styles from './ProjectList.module.css';
 
-export function ProjectList({ projects }: { projects: Project[] }) {
+type Labels = Pick<Dictionary, 'nav' | 'projects' | 'status' | 'categories'>;
+
+export function ProjectList({ projects, lang, t }: { projects: Project[]; lang: Locale; t: Labels }) {
 	const [filter, setFilter] = useState<ProjectCategory | 'all'>('all');
 	const [showArchived, setShowArchived] = useState(false);
 
@@ -17,17 +21,17 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 	return (
 		<>
 			<div className={styles.head}>
-				<h2 className={styles.title}>Projetos</h2>
-				<div className={styles.filters} role="group" aria-label="Filtrar projetos">
-					{categories.map((c) => (
+				<h2 className={styles.title}>{t.nav.projects}</h2>
+				<div className={styles.filters} role="group" aria-label={t.projects.filter}>
+					{categoryKeys.map((key) => (
 						<button
-							key={c.key}
+							key={key}
 							type="button"
-							aria-pressed={filter === c.key}
+							aria-pressed={filter === key}
 							className={styles.filter}
-							onClick={() => setFilter(c.key)}
+							onClick={() => setFilter(key)}
 						>
-							{c.label}
+							{t.categories[key]}
 						</button>
 					))}
 				</div>
@@ -36,7 +40,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 			<ul className={styles.list}>
 				{shown.map((p) => (
 					<li key={p.id}>
-						<Link href={`/project/${p.id}`} className={styles.row}>
+						<Link href={`/${lang}/project/${p.id}`} className={styles.row}>
 							<ProjectLogo logo={p.logo} name={p.name} />
 							<span className={styles.main}>
 								<span className={styles.name}>{p.name}</span>
@@ -45,17 +49,17 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 							<span className={`mono ${styles.stack}`}>{p.stack?.join(' · ')}</span>
 							<span className={styles.status}>
 								<span className={styles.dot} data-status={p.status} />
-								{statusLabel[p.status]}
+								{t.status[p.status]}
 							</span>
 						</Link>
 					</li>
 				))}
-				{shown.length === 0 && <li className={styles.empty}>Nenhum projeto nesta categoria.</li>}
+				{shown.length === 0 && <li className={styles.empty}>{t.projects.empty}</li>}
 			</ul>
 
 			{archivedCount > 0 && (
 				<button type="button" className={styles.archive} onClick={() => setShowArchived(!showArchived)}>
-					{showArchived ? 'Ocultar projetos antigos' : `Ver projetos antigos (${archivedCount})`}
+					{showArchived ? t.projects.hideArchived : t.projects.showArchived.replace('{n}', String(archivedCount))}
 				</button>
 			)}
 		</>

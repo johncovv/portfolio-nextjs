@@ -19,17 +19,17 @@ export async function publicDataUri(path: string) {
 	return `data:${MIME[path.split('.').pop()!]};base64,${data.toString('base64')}`;
 }
 
-export function renderOg({
-	title,
-	subtitle,
-	logo,
-	footer,
-}: {
+type OgInput = {
 	title: string;
 	subtitle: string;
+	/** Small line above the title, e.g. "Project · In production". */
+	eyebrow?: string;
 	logo?: string;
+	chips?: string[];
 	footer: string;
-}) {
+};
+
+export function renderOg({ title, subtitle, eyebrow, logo, chips, footer }: OgInput) {
 	return new ImageResponse(
 		<div
 			style={{
@@ -38,16 +38,19 @@ export function renderOg({
 				display: 'flex',
 				flexDirection: 'column',
 				justifyContent: 'space-between',
-				padding: 80,
+				padding: 72,
 				background: '#0A0A0A',
 				color: '#EDEDED',
 			}}
 		>
-			<svg viewBox="0 0 1058 750" width={68} height={48} fill="#EDEDED">
-				{LOGO_PATHS.map((d) => (
-					<path key={d} d={d} />
-				))}
-			</svg>
+			<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+				<svg viewBox="0 0 1058 750" width={62} height={44} fill="#EDEDED">
+					{LOGO_PATHS.map((d) => (
+						<path key={d} d={d} />
+					))}
+				</svg>
+				{eyebrow && <div style={{ fontSize: 24, color: '#8A8A8A' }}>{eyebrow}</div>}
+			</div>
 			<div style={{ display: 'flex', flexDirection: 'column' }}>
 				<div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
 					{logo && (
@@ -67,15 +70,37 @@ export function renderOg({
 							<img src={logo} width={64} height={64} style={{ objectFit: 'contain' }} />
 						</div>
 					)}
-					<div style={{ fontSize: 76, fontWeight: 600, letterSpacing: '-0.02em' }}>{title}</div>
+					<div style={{ fontSize: title.length > 18 ? 64 : 76, fontWeight: 600, letterSpacing: '-0.02em' }}>
+						{title}
+					</div>
 				</div>
-				<div style={{ marginTop: 20, fontSize: 34, color: '#A1A1A1', maxWidth: 1000 }}>{subtitle}</div>
+				<div style={{ marginTop: 20, fontSize: 32, lineHeight: 1.35, color: '#A1A1A1', maxWidth: 1020 }}>
+					{subtitle}
+				</div>
+				{chips && chips.length > 0 && (
+					<div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 28 }}>
+						{chips.slice(0, 5).map((c) => (
+							<div
+								key={c}
+								style={{
+									padding: '8px 16px',
+									borderRadius: 10,
+									background: '#1C1C1C',
+									color: '#C7C7C7',
+									fontSize: 22,
+								}}
+							>
+								{c}
+							</div>
+						))}
+					</div>
+				)}
 			</div>
 			<div
 				style={{
 					display: 'flex',
 					justifyContent: 'space-between',
-					paddingTop: 28,
+					paddingTop: 24,
 					borderTop: '1px solid #1F1F1F',
 					fontSize: 24,
 					color: '#8A8A8A',
