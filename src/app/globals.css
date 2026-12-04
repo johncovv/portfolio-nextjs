@@ -133,3 +133,69 @@ img {
 html:has(dialog[open]) {
 	overflow: hidden;
 }
+
+/* Motion: small, quick transitions that make the UI feel finished. Everything
+   here is skipped when the visitor prefers reduced motion. */
+
+@media (prefers-reduced-motion: no-preference) {
+	a,
+	button {
+		transition:
+			color 0.15s ease,
+			background-color 0.15s ease,
+			border-color 0.15s ease,
+			opacity 0.15s ease,
+			transform 0.15s ease;
+	}
+
+	button:active {
+		transform: scale(0.97);
+	}
+
+	/* Sections and list items rise in as they scroll into view (where supported). */
+	@supports (animation-timeline: view()) {
+		main section,
+		main li,
+		footer > .container {
+			animation: reveal linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 35%;
+		}
+	}
+}
+
+@keyframes reveal {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes pop-in {
+	from {
+		opacity: 0;
+		transform: scale(0.9);
+	}
+}
+
+@keyframes slide-up {
+	from {
+		transform: translateY(100%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

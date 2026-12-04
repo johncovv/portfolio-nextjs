@@ -373,3 +373,15 @@
 		font-size: 17px;
 	}
 }
+
+@media (prefers-reduced-motion: no-preference) {
+	.card,
+	.contact {
+		transition: border-color 0.2s ease;
+	}
+
+	.card:hover,
+	.contact:hover {
+		border-color: var(--border-2);
+	}
+}

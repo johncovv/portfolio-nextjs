@@ -159,3 +159,17 @@
 		animation: none;
 	}
 }
+
+@media (prefers-reduced-motion: no-preference) {
+	.dialog[open] {
+		animation: fade-in 0.2s ease-out;
+	}
+
+	.dialog[open]::backdrop {
+		animation: fade-in 0.2s ease-out;
+	}
+
+	.frame {
+		animation: pop-in 0.25s ease-out;
+	}
+}

@@ -157,3 +157,18 @@
 		display: none;
 	}
 }
+
+@media (prefers-reduced-motion: no-preference) {
+	/* Rows that appear after changing the filter fade in. */
+	.list li {
+		animation: fade-in 0.25s ease-out;
+	}
+
+	.row > span:first-child {
+		transition: transform 0.2s ease;
+	}
+
+	.row:hover > span:first-child {
+		transform: scale(1.06);
+	}
+}

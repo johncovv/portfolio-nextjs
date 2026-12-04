@@ -133,3 +133,17 @@
 :global([data-theme='light']) .toDark {
 	display: inline;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+	.sheet {
+		animation: slide-up 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.backdrop {
+		animation: fade-in 0.2s ease-out;
+	}
+
+	.top {
+		animation: pop-in 0.2s ease-out;
+	}
+}
