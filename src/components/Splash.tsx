@@ -2,19 +2,18 @@ import { wordmarkPaths, wordmarkViewBox } from './logo-paths';
 import styles from './Splash.module.css';
 
 /**
- * Intro animation: the wordmark is drawn stroke by stroke, filled, then the
- * overlay fades away. Pure CSS, so it runs before hydration and never blocks the
+ * Intro animation: the wordmark's strokes rise into place one by one (accent
+ * strokes last), then the overlay slides up to reveal the page. Pure CSS, so it runs before hydration and never blocks the
  * page; the theme script skips it on navigations within the site.
  */
 export function Splash() {
 	return (
 		<div className={styles.splash} aria-hidden="true">
 			<svg viewBox={wordmarkViewBox} className={styles.logo}>
-				{wordmarkPaths.map((p, i) => (
+				{[...wordmarkPaths.filter((p) => !p.accent), ...wordmarkPaths.filter((p) => p.accent)].map((p, i) => (
 					<path
 						key={p.d}
 						d={p.d}
-						pathLength={1}
 						className={p.accent ? styles.accent : styles.base}
 						style={{ '--i': i } as React.CSSProperties}
 					/>
